@@ -4,7 +4,7 @@ Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: social share, share buttons, whatsapp share, auto post, block 
 Requires at least: 6.5
 Tested up to: 7.1
-Stable tag: 2.5.0
+Stable tag: 2.5.1
 Requires PHP: 7.4
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.txt
@@ -285,9 +285,16 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 23. Top Networks, Blocks & Content: Find out which networks, which blocks and which posts get shared the most.
 24. Share Display: Inline, Popup & Fly-in: Add share buttons across your whole site from one screen, with no blocks needed.
 25. Guided Dashboard, Demos & Support: A quick-start screen, release notes and one-click links to the docs and the support team.
-
+ 
 
 == Changelog ==
+
+= 2.5.1 - 2026-12-02 =
+* New: Black Friday deal page under the Social Share menu (free version only, hidden automatically after the sale ends).
+* Update: Black Friday sale extended to December 7, 2026 for the admin banner and the plugins-list link.
+* Update: The sale banner and plugins-list link now open the in-dashboard deal page.
+* Fix: Safer admin dashboard data loading, so empty or invalid data no longer breaks the dashboard.
+* Security: Fixed a CSS injection issue (Author+) where the block's style values (icon colour and gradient, background, border and shadow) were written into the front-end stylesheet without validation. Each value is now validated as a value of its CSS property in both the editor and the front end. Existing blocks keep their styles. Thanks to Yousef Shanableh for responsibly reporting this through WPScan.
 
 = 2.5.0 - 2026-11-18 =
 * New: Share Analytics, Auto Post and Share Display menus with a preview of each Pro screen.

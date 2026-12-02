@@ -1,20 +1,20 @@
 import { getBackgroundCSS, getBorderCSS, getIconCSS, getShadowCSS } from '../../../../bpl-tools/utils/getCSS';
 
-const sanitizeCSSValue = (val) => {
-	if (!val) return '';
-	const str = String(val);
-	const regex = new RegExp('^[\\w\\s%.,#()\\-+/]+$');
-	if (regex.test(str)) {
-		return str;
-	}
-	return '';
-};
+import { sanitizeCSSValue, sanitizeColor, sanitizeIcon, sanitizeBackground, sanitizeBorder, sanitizeShadow } from '../../utils/sanitizeCSS';
 
 const Style = ({ attributes, id }) => {
 	const { socials, alignment, background, size, padding, margin, border, shadow,
 		direction = '', transform = '', hoverBorder = {}, gap = '', hoverBackground = {}, positionType, isBackend, hoverIconColor = "", positionOption = {} } = attributes;
 
-	const { top, bottom, left, right } = positionOption;
+	const { top, bottom, left, right } = positionOption || {};
+
+	// Every style value is validated before it reaches the <style> element (CSS injection fix).
+	const safeBackground = sanitizeBackground(background);
+	const safeHoverBackground = sanitizeBackground(hoverBackground);
+	const safeBorder = sanitizeBorder(border);
+	const safeHoverBorder = sanitizeBorder(hoverBorder);
+	const safeShadow = sanitizeShadow(shadow);
+	const safeSocials = Array.isArray(socials) ? socials : [];
 
 	const mainSl = `#${id}`;
 	const UlSl = `${mainSl} ul.bssbSocialShare`;
@@ -37,21 +37,21 @@ const Style = ({ attributes, id }) => {
 
 			${liSl}{
 				font-size: ${sanitizeCSSValue(size)};
-				${getBackgroundCSS(background)}
+				${getBackgroundCSS(safeBackground)}
 				height: calc( ${sanitizeCSSValue(size)} + ${sanitizeCSSValue(padding)} + ${sanitizeCSSValue(padding)} );
-				${getBorderCSS(border)}
-				box-shadow: ${getShadowCSS(shadow)};
+				${getBorderCSS(safeBorder)}
+				box-shadow: ${getShadowCSS(safeShadow)};
 			}
 			${hoverliSl}{
-			    ${getBackgroundCSS(hoverBackground)};
-				${getBorderCSS(hoverBorder)}
+			    ${getBackgroundCSS(safeHoverBackground)};
+				${getBorderCSS(safeHoverBorder)}
 			}
             ${UlSl}{
 			   flex-direction: ${sanitizeCSSValue(direction)};
 			   row-gap: ${sanitizeCSSValue(gap)};
 			}
 			${IconSl}{
-			  color: ${sanitizeCSSValue(hoverIconColor)} !important;  
+			  color: ${sanitizeColor(hoverIconColor)} !important;  
 			}
 			${!isBackend ? `		
 				${UlSl}{
@@ -91,13 +91,13 @@ const Style = ({ attributes, id }) => {
 		}} />
 
 		<style>
-			{socials?.map((item, index) => `
+			{safeSocials.map((item, index) => `
 		     	${labelSl}{
-			       ${getIconCSS(item?.icon)}
+			       ${getIconCSS(sanitizeIcon(item?.icon))}
 				   padding: 0px 15px 0px 0px;
 			    }
 				${liSl}-${index} i{
-					${getIconCSS(item?.icon)}
+					${getIconCSS(sanitizeIcon(item?.icon))}
 					font-size: inherit;
 				}`.replace(/\s+/g, ' ')
 			)}

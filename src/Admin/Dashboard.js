@@ -1,17 +1,39 @@
 import { createRoot } from 'react-dom/client';
 
+import DealPage from '../../../bpl-tools/Admin/DealPage';
+
 import './dashboard.scss';
 import App from './Component/App';
-import { dashboardInfo } from './utilsData/data';
+import { dashboardInfo, dealPageInfo } from './utilsData/data';
 
-document.addEventListener('DOMContentLoaded', () => {
-	const dashboardEl = document.getElementById('bssbDashboard');
-	if (!dashboardEl) {
+// Reads the JSON printed on the container, renders into it, then removes the attribute
+const mount = (id, render) => {
+	const el = document.getElementById(id);
+
+	// Freemius opt-in/licence screens render on these pages in place of the container
+	if (!el) {
 		return;
 	}
-	const info = JSON.parse(dashboardEl.dataset.info);
 
-	createRoot(dashboardEl).render(<App {...dashboardInfo(info)} />);
+	let info = {};
+	try {
+		const raw = el.dataset.info;
+		if (raw && raw !== 'undefined' && raw !== '') {
+			info = JSON.parse(raw);
+		}
+	} catch (e) {
+		// eslint-disable-next-line no-console
+		console.warn('B Social Share: Invalid data JSON', e);
+	}
 
-	dashboardEl.removeAttribute('data-info');
+	createRoot(el).render(render(info));
+
+	el.removeAttribute('data-info');
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+	mount('bssbDashboard', info => <App {...dashboardInfo(info)} />);
+
+	// The sale page, shown under its own submenu while a sale runs
+	mount('bssbDeal', info => <DealPage {...dealPageInfo(info)} />);
 });

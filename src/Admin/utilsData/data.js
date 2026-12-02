@@ -1,4 +1,5 @@
 const slug = "b-social-share";
+import { __, sprintf } from '@wordpress/i18n';
 import { elementorTabIcon, gutenbergTabIcon, shortcodeTabIcon } from './icon';
 import { dashboardThumbnail } from './thumbnailSvg';
 
@@ -46,6 +47,56 @@ export const dashboardInfo = (info) => {
         },
     }
 }
+
+// Sale page (the "Black Friday" submenu). Dates, discount and coupon come from PHP (BSS\Admin\Deal).
+export const dealPageInfo = (info) => {
+    const { version, endTime = 0, discount = 0, upTo = 0, coupon = '', dashboardUrl = '' } = info;
+    const { media, freemius } = dashboardInfo({ version });
+    const utm = 'utm_source=admin&utm_medium=deal-page&utm_campaign=bfcm2026';
+
+    const endDate = new Date(endTime).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+
+    return {
+        name: 'B Social Share',
+        version,
+        media,
+        freemius,
+        deal: {
+            endTime,
+            discount,
+            upTo,
+            coupon,
+            label: __('Black Friday · Cyber Monday', 'b-social-share'),
+            // Same tiers as the Pricing page; every plan is a one-time lifetime licence
+            licenses: [1, 3, null],
+            featured: 'unlimited',
+            cycles: ['lifetime'],
+            hero: {
+                description: __('You are on the free version. Upgrade at our lowest price of the year and unlock 10 Pro blocks, premium share themes, animations and fixed positioning.', 'b-social-share')
+            },
+            spotlight: {
+                licenses: 1,
+                cycle: 'lifetime',
+                items: [
+                    { title: __('Click to Chat block', 'b-social-share'), description: __('A WhatsApp, Messenger or Telegram contact button', 'b-social-share') },
+                    { title: __('Share Locker block', 'b-social-share'), description: __('Lock content until visitors share the page', 'b-social-share') },
+                    { title: __('Floating Share Bar block', 'b-social-share'), description: __('A sticky share bar that follows the scroll', 'b-social-share') },
+                    { title: __('Highlight to Share block', 'b-social-share'), description: __('Visitors select any text and share it', 'b-social-share') },
+                    { title: __('Share Count Total block', 'b-social-share'), description: __('An animated share counter for social proof', 'b-social-share') },
+                    { title: __('Premium share themes', 'b-social-share'), description: __('Animated icons, buttons with text and hover animations', 'b-social-share') }
+                ]
+            },
+            pricingUrl: `https://bplugins.com/products/${slug}/pricing/?${utm}`,
+            supportUrl: 'https://bplugins.com/support/',
+            dashboardUrl,
+            terms: sprintf(
+                /* translators: %s: Last day of the sale. */
+                __('Sale ends %s. Prices are in USD.', 'b-social-share'),
+                endDate
+            )
+        }
+    };
+};
 
 export const welcomeInfo = (adminUrl) => ({
     keywords: ['Social Share', 'Gutenberg Block', 'Shortcode', 'Sharing Icons'],
@@ -115,6 +166,16 @@ export const welcomeInfo = (adminUrl) => ({
     },
 
     changelogs: [
+        {
+            version: "2.5.1 - 02 Dec 26",
+            type: "update",
+            list: [
+                "<strong>New:</strong> Black Friday deal page under the Social Share menu (free version only, hidden automatically after the sale ends).",
+                "<strong>Update:</strong> Black Friday sale extended to December 7, 2026 for the admin banner and the plugins-list link.",
+                "<strong>Update:</strong> The sale banner and plugins-list link now open the in-dashboard deal page.",
+                "<strong>Fix:</strong> Safer admin dashboard data loading, so empty or invalid data no longer breaks the dashboard."
+            ]
+        },
         {
             version: "2.5.0 - 16 Nov 26",
             type: "new",
