@@ -185,10 +185,8 @@ if (!class_exists('BSSB_Admin')) {
             }
 
             $is_dashboard = $screen && $screen->id === 'social_share_cpt_page_social_share_Dashboard';
-            // The Black Friday sale page is mounted by the same dashboard script.
-            $is_deal_page = $screen && class_exists('\BSS\Admin\Deal') && false !== strpos($screen->id, \BSS\Admin\Deal::SLUG);
 
-            if ($is_dashboard || $is_deal_page) {
+            if ($is_dashboard) {
                 $asset_file = BSSB_DIR_PATH . 'build/admin-dashboard.asset.php';
                 $dependencies = ['wp-util'];
                 if (file_exists($asset_file)) {

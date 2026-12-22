@@ -1,4 +1,4 @@
-import { __ } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
 import { AlignmentToolbar, BlockControls, InspectorControls } from '@wordpress/block-editor';
 import { PanelBody, PanelRow,  ToggleControl, Button, Dashicon, __experimentalUnitControl as UnitControl , TabPanel, SelectControl } from '@wordpress/components';
 import { produce } from 'immer';
@@ -12,7 +12,6 @@ import { primaryColor } from '../../../../../bpl-tools/utils/data';
 import { themes, networkTypes, socialNetworks, mobileNetworks, iconClassList, iconColorList, isUpIconList, toolTipPresets, generalStyleTabs } from '../../../utils/options';
 import { compareAndReturn } from '../../../utils/functions';
 import BlockPreview from '../../../utils/panel/BlockPreview';
-import AdvertiseCard from "../../../../../bpl-tools/ProControls/AdvertiseCard";
 import ProFeatures from './ProFeatures';
 
 
@@ -182,7 +181,11 @@ const Settings = ({ attributes, setAttributes, activeIndex, setActiveIndex }) =>
 
 					<PanelBody className='bPlPanelBody addRemoveItems editItem' title={__('Add or Remove socials', 'b-social-share')}>
 						{null !== activeIndex && <>
-							<h3 className='bplItemTitle'>{__(`Social No ${activeIndex + 1}:`, 'b-social-share')}</h3>
+							<h3 className='bplItemTitle'>{sprintf(
+								/* translators: %d: Position of the social network in the list, starting at 1. */
+								__('Social No %d:', 'b-social-share'),
+								activeIndex + 1
+							)}</h3>
 
 							<PanelRow>
 								<Label className=''>{__('Network Type:', 'b-social-share')}</Label>
@@ -235,8 +238,6 @@ const Settings = ({ attributes, setAttributes, activeIndex, setActiveIndex }) =>
 					</PanelBody>
 
 					<ProFeatures pricingUrl={pricingUrl} />
-					{/* advertiseCard */}
-					<AdvertiseCard planLink={pricingUrl} />
 				</>}
 
 				{'style' === tab.name && <>

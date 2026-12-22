@@ -4,10 +4,12 @@ import useWPAjax from '../../../../bpl-tools/hooks/useWPAjax';
 const useBlocksSettings = (action, nonce) => {
 	const [internalStatus, setInternalStatus] = useState(null);
 
+	// Ask on mount only when PHP gave an action. Without one, wp.ajax posted an empty
+	// action and admin-ajax.php answered 400 on every dashboard visit.
 	const { data, saveData, refetch, isLoading } = useWPAjax(
 		action,
 		{ _wpnonce: nonce },
-		true
+		false
 	);
 
 	useEffect(() => {

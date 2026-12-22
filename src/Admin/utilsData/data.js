@@ -1,22 +1,19 @@
 const slug = "b-social-share";
-import { __, sprintf } from '@wordpress/i18n';
+import { __ } from '@wordpress/i18n';
 import { elementorTabIcon, gutenbergTabIcon, shortcodeTabIcon } from './icon';
 import { dashboardThumbnail } from './thumbnailSvg';
 
 export const dashboardInfo = (info) => {
-    const { version, isPremium, hasPro, licenseActiveNonce, adminUrl = '', nonce, action } = info;
-
-    const proSuffix = isPremium ? ' Pro' : '';
+    // Free build: no plan flag and no licence nonce (the free dashboard has no Activation tab).
+    const { version, adminUrl = '', nonce, action } = info;
 
     return {
-        name: `B Social Share${proSuffix}`,
-        displayName: `B Social Share ${proSuffix} -  Social Sharing Buttons for Posts and Pages`,
+        name: 'B Social Share',
+        displayName: 'B Social Share - Social Sharing Buttons for Posts and Pages',
         description:
             "B Social Share is a lightweight and easy-to-use WordPress plugin that allows visitors to share your website pages or posts across popular social networks and messaging platforms. It helps increase your content reach and engagement by making social sharing simple and accessible for users.",
         slug,
         version,
-        isPremium,
-        hasPro,
         adminUrl,
         nonce,
         action,
@@ -38,65 +35,13 @@ export const dashboardInfo = (info) => {
         freemius: {
             product_id: 20173,
             plan_id: 33459,
-            public_key: "pk_d6bd48e230834275b20b6a3ee1a68",
         },
-        licenseActiveNonce,
         startButton: {
             label: "Start Now",
             url: `${adminUrl}post-new.php?post_type=social_share_cpt`,
         },
     }
 }
-
-// Sale page (the "Black Friday" submenu). Dates, discount and coupon come from PHP (BSS\Admin\Deal).
-export const dealPageInfo = (info) => {
-    const { version, endTime = 0, discount = 0, upTo = 0, coupon = '', dashboardUrl = '' } = info;
-    const { media, freemius } = dashboardInfo({ version });
-    const utm = 'utm_source=admin&utm_medium=deal-page&utm_campaign=bfcm2026';
-
-    const endDate = new Date(endTime).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
-
-    return {
-        name: 'B Social Share',
-        version,
-        media,
-        freemius,
-        deal: {
-            endTime,
-            discount,
-            upTo,
-            coupon,
-            label: __('Black Friday · Cyber Monday', 'b-social-share'),
-            // Same tiers as the Pricing page; every plan is a one-time lifetime licence
-            licenses: [1, 3, null],
-            featured: 'unlimited',
-            cycles: ['lifetime'],
-            hero: {
-                description: __('You are on the free version. Upgrade at our lowest price of the year and unlock 10 Pro blocks, premium share themes, animations and fixed positioning.', 'b-social-share')
-            },
-            spotlight: {
-                licenses: 1,
-                cycle: 'lifetime',
-                items: [
-                    { title: __('Click to Chat block', 'b-social-share'), description: __('A WhatsApp, Messenger or Telegram contact button', 'b-social-share') },
-                    { title: __('Share Locker block', 'b-social-share'), description: __('Lock content until visitors share the page', 'b-social-share') },
-                    { title: __('Floating Share Bar block', 'b-social-share'), description: __('A sticky share bar that follows the scroll', 'b-social-share') },
-                    { title: __('Highlight to Share block', 'b-social-share'), description: __('Visitors select any text and share it', 'b-social-share') },
-                    { title: __('Share Count Total block', 'b-social-share'), description: __('An animated share counter for social proof', 'b-social-share') },
-                    { title: __('Premium share themes', 'b-social-share'), description: __('Animated icons, buttons with text and hover animations', 'b-social-share') }
-                ]
-            },
-            pricingUrl: `https://bplugins.com/products/${slug}/pricing/?${utm}`,
-            supportUrl: 'https://bplugins.com/support/',
-            dashboardUrl,
-            terms: sprintf(
-                /* translators: %s: Last day of the sale. */
-                __('Sale ends %s. Prices are in USD.', 'b-social-share'),
-                endDate
-            )
-        }
-    };
-};
 
 export const welcomeInfo = (adminUrl) => ({
     keywords: ['Social Share', 'Gutenberg Block', 'Shortcode', 'Sharing Icons'],
@@ -462,7 +407,6 @@ export const demoInfo = {
 }
 
 export const pricingInfo = {
-    logo: `https://ps.w.org/${slug}/assets/icon-128x128.png`, // Optional
     pluginId: 20173,
     planId: 33459,
     licenses: [
@@ -478,3 +422,59 @@ export const pricingInfo = {
     }
 }
 
+
+const freeFeatures = [
+    { title: __('Popular Social Network Icons', 'b-social-share') },
+    { title: __('Icon Size, Color & Background', 'b-social-share') },
+    { title: __('Row or Column Layout Direction', 'b-social-share') },
+    { title: __('ShortCode to use Social Share anywhere', 'b-social-share') },
+    { title: __('Border & Shadow Styling', 'b-social-share') }
+];
+
+/**
+ * Plan data for the Pricing and Feature Comparison pages, bundled so the dashboard
+ * requests nothing from another server. A copy of the bPlugins product API entry for
+ * product 20173 (22 Dec 2026) with only what the pages read. Refresh it when the plans or
+ * prices change; the Freemius checkout always shows the real price.
+ */
+export const productInfo = {
+    id: '20173',
+    plans: [
+        {
+            id: '33458',
+            name: 'free',
+            title: 'Free',
+            description: null,
+            features: freeFeatures
+        },
+        {
+            id: '33459',
+            name: 'pro',
+            title: 'Pro',
+            description: null,
+            pricing: [
+                { licenses: 1, lifetime: 29 },
+                { licenses: 3, lifetime: 69 },
+                { licenses: null, lifetime: 199 }
+            ],
+            features: [
+                ...freeFeatures,
+                { title: __('Animated Icon Theme', 'b-social-share') },
+                { title: __('Button with Text Theme', 'b-social-share') },
+                { title: __('Hover Transform Animations', 'b-social-share') },
+                { title: __('Relative, Absolute & Fixed Position', 'b-social-share') },
+                { title: __('Show Social Network Labels', 'b-social-share') },
+                { title: __('Click to Chat block – WhatsApp/Messenger/Telegram contact button', 'b-social-share') },
+                { title: __('Share Locker block – lock content until visitors share the page', 'b-social-share') },
+                { title: __('Share Card block – Open Graph preview card with native share', 'b-social-share') },
+                { title: __('QR Code Share block – scannable QR to open on mobile', 'b-social-share') },
+                { title: __('Highlight to Share block – select any text to share it', 'b-social-share') },
+                { title: __('Floating Share Bar block – sticky scroll-following share bar', 'b-social-share') },
+                { title: __('Click to Share block – tweetable / shareable highlighted quotes', 'b-social-share') },
+                { title: __('Follow Buttons block – social profile follow/subscribe buttons', 'b-social-share') },
+                { title: __('Share Count Total block – animated social-proof counter', 'b-social-share') },
+                { title: __('Share Modal Trigger block – popup share with native & copy link', 'b-social-share') }
+            ]
+        }
+    ]
+};

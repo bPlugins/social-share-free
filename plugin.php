@@ -12,7 +12,7 @@
  * Domain Path: /languages
  * Requires at least: 6.5
  * Requires PHP: 7.4
- * @fs_free_only /vendor/freemius-lite, /inc/class-bss-promo-banner.php, /inc/class-bss-promo-link.php
+ * @fs_free_only /vendor/freemius-lite
  * @fs_premium_only /vendor/freemius
  */ 
  
@@ -58,19 +58,6 @@ if (function_exists('bssb_fs')) {
 
     bssb_fs();
     do_action('bssb_fs_loaded');
-}
-
-// Promotional Banner & Action Link (Free Version Only)
-if ( is_admin() ) {
-    // Black Friday sale page and sale facts, used by the promotions below.
-    require_once BSSB_DIR_PATH . 'inc/admin/Deal.php';
-
-    if ( file_exists( BSSB_DIR_PATH . 'inc/class-bss-promo-banner.php' ) ) {
-        require_once BSSB_DIR_PATH . 'inc/class-bss-promo-banner.php';
-    }
-    if ( file_exists( BSSB_DIR_PATH . 'inc/class-bss-promo-link.php' ) ) {
-        require_once BSSB_DIR_PATH . 'inc/class-bss-promo-link.php';
-    }
 }
 
 require_once BSSB_DIR_PATH . 'inc/class-bss-css-sanitizer.php';

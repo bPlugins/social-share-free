@@ -1,9 +1,9 @@
-=== Social Share Block – Help Visitors Spread Your Content Everywhere ===
-Contributors: bplugins, abuhayat,  prosanta10
+=== Social Share Block – Social Sharing Buttons for Posts and Pages ===
+Contributors: bplugins, abuhayat, prosanta10
 Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: social share, share buttons, whatsapp share, auto post, block 
 Requires at least: 6.5
-Tested up to: 7.1
+Tested up to: 7.2
 Stable tag: 2.5.1
 Requires PHP: 7.4
 License: GPLv3 or later
@@ -105,7 +105,7 @@ Display sharing options inside pre-designed share card layouts.
 
 Display an aggregated sharing count as social proof.
 
-###Share Modal Trigger
+### Share Modal Trigger
 
 Open sharing options inside a modal when visitors click a trigger.
 
@@ -375,12 +375,14 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 You can find the source code, report bugs, and contribute to the development of this plugin on our GitHub repository:
 [**Social Share Block on GitHub**](https://github.com/bPlugins/social-share-free)
 
+The shared admin and editor components come from bpl-tools, version [3.1.2](https://github.com/bPlugins/bpl-tools/tree/v3.1.2).
+
 ### Build Instructions
 
 To build the plugin from source, follow these steps:
-1. Clone the repository or download the source code.
-2. Navigate to the plugin directory.
-3. Run `npm install` to install dependencies.
+1. Clone this repository and [bpl-tools](https://github.com/bPlugins/bpl-tools) side by side in the same folder, and check out bpl-tools at `v3.1.2`.
+2. Run `npm install` in the bpl-tools folder.
+3. Navigate to the plugin directory and run `npm install` to install dependencies.
 4. Run `npm run build` to build the production assets.
 
 ### File Mapping
@@ -397,12 +399,12 @@ To understand how the source code maps to the compiled assets, see the list belo
 
 == External Services ==
 
-This plugin bundles the following third-party JavaScript/PHP libraries.
+This plugin links to or connects to the following outside services.
 
-= YouTube =
-* **Source:** https://www.youtube.com/
-* **Purpose:** Used to display documentation and tutorial videos in the admin dashboard.
-* **Privacy:** Loading or interacting with the video player connects to YouTube servers and is subject to YouTube's privacy policy.
+= Freemius Checkout =
+* **Source:** https://checkout.freemius.com/
+* **Purpose:** The buy buttons on the dashboard's Pricing, Feature Comparison and sale pages are links to the Freemius hosted checkout for the Pro version. Nothing is loaded from Freemius until an administrator clicks one; the checkout then opens in a new tab and receives the product, plan and licence count in its URL.
+* **Privacy:** Subject to the Freemius terms (https://freemius.com/terms/) and privacy policy (https://freemius.com/privacy/).
 
 
 = WeChat (Google APIs) =
@@ -435,7 +437,8 @@ This plugin bundles the following third-party JavaScript/PHP libraries.
 * Source / GitHub: https://github.com/bPlugins/bpl-tools
 * License: GPL-2.0-or-later – https://www.gnu.org/licenses/gpl-2.0.html
 * Purpose: Shared utility library providing admin dashboard components and common Gutenberg editor controls.
-* External Services: The library may connect to bPlugins, WordPress.org, and Freemius services for product data and checkout functionality. See full details: https://github.com/bPlugins/bpl-tools#external-requests--why-they-are-made.
+* Version: 3.1.2 (https://github.com/bPlugins/bpl-tools/tree/v3.1.2)
+* External Services: None in this plugin. The pricing and plan data are bundled, the plugin list on the "Our Plugins" page is bundled, and demos open on the demo site in a new tab. The only outside link is the Freemius Checkout described under External Services.
 
 = Freemius Lite SDK =
 * **Version:** 2.2.0

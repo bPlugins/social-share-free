@@ -5,22 +5,26 @@ import {
   Navigate,
 } from "react-router-dom";
 
-import Blocks from "../../../../bpl-tools/Admin/Blocks";
-import Welcome from "../../../../bpl-tools/Admin/Welcome";
+// The free variants (bpl-tools 2.1.0 and 3.1.0): no plan flag, Pro ad panel,
+// Pro badge or Pro modal in this bundle (WordPress.org guideline 5).
+import Welcome from "../../../../bpl-tools/Admin/Welcome/Free";
+import BlocksFree from "../../../../bpl-tools/Admin/Blocks/Free";
 import Demos from "../../../../bpl-tools/Admin/Demos";
-import Pricing from "../../../../bpl-tools/Admin/Pricing";
-import FeatureCompare from "../../../../bpl-tools/Admin/FeatureCompare";
-import Activation from "../../../../bpl-tools/Admin/Activation";
+// PricingBase and FeatureCompareBase take the plan data from the plugin
+// (productInfo), so the dashboard makes no request to the bPlugins API. Our
+// Plugins uses the list bundled in bpl-tools, so it makes no request either.
+import PricingBase from "../../../../bpl-tools/Admin/Pricing/Base";
+import FeatureCompareBase from "../../../../bpl-tools/Admin/FeatureCompare/Base";
 import OurPlugins from "../../../../bpl-tools/Admin/OurPlugins";
 
 import Layout from "./Layout";
-import { demoInfo, pricingInfo, welcomeInfo } from '../utilsData/data';
+import { demoInfo, pricingInfo, productInfo, welcomeInfo } from '../utilsData/data';
 import blocks from '../utilsData/blocks';
 import useBlocksSettings from '../utilsData/useBlocksSettings';
 
 
 const App = (props) => {
-  const { isPremium, hasPro, adminUrl, action, nonce } = props;
+  const { adminUrl, action, nonce } = props;
 
   const { data, internalStatus, saveToBackend } = useBlocksSettings(action, nonce);
 
@@ -35,8 +39,7 @@ const App = (props) => {
           <Route
             path="blocks"
             element={
-              <Blocks
-                isPremium={isPremium}
+              <BlocksFree
                 disabledBlocks={data}
                 onChange={saveToBackend}
                 allBlocks={blocks}
@@ -50,26 +53,17 @@ const App = (props) => {
             element={<Demos {...props} demoInfo={demoInfo} />}
           />
 
-          {!isPremium && (
-            <Route
+          <Route
             path="pricing"
             element={
-              <Pricing pricingInfo={pricingInfo} options={{}} {...props} />
+              <PricingBase pricingInfo={pricingInfo} options={{}} {...props} product={productInfo} />
             }
           />
-          )}
 
-
-          {!isPremium && (
-            <Route
-              path="feature-comparison"
-              element={<FeatureCompare plans={["free", "pro"]} {...props} />}
-            />
-          )}
-
-          {hasPro && (
-            <Route path="activation" element={<Activation {...props} />} />
-          )}
+          <Route
+            path="feature-comparison"
+            element={<FeatureCompareBase plans={["free", "pro"]} {...props} product={productInfo} />}
+          />
 
           <Route path="our-plugins" element={<OurPlugins {...props} />} />
 

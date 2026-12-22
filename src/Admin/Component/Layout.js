@@ -1,45 +1,35 @@
 import { Outlet, Link, useLocation } from "react-router-dom";
 
-import Header from "../../../../bpl-tools/Admin/Header";
+// The free header (bpl-tools 2.1.0): "Our Plugins" and "Upgrade Pro", no plan flag.
+import Header from "../../../../bpl-tools/Admin/Header/Free";
 
+// The free plugin has no licence to activate, so there is no Activation tab.
 const navigation = [
   { name: "Welcome", href: "/welcome" },
   { name: "Blocks", href: "/blocks" },
   { name: "Demos", href: "/demos" },
   { name: "Pricing", href: "/pricing" },
   { name: "Feature Comparison", href: "/feature-comparison" },
-  { name: "Activation", href: "/activation" },
 ];
 
 const Layout = (props) => {
-  const { isPremium, hasPro } = props;
-
   const location = useLocation();
 
   return (
     <div className="bPlDashboard">
       <Header {...props}>
         <nav className="bPlDashboardNav">
-          {navigation
-            ?.filter((item) => item.href !== "/activation" || hasPro) // Hide activation link for non-pro users
-            ?.filter(
-              (item) =>
-                !isPremium ||
-                !["/purchase", "/pricing", "/feature-comparison"].includes(
-                  item.href,
-                ),
-            ) // Hide link for premium users
-            ?.map((item, index) => (
-              <Link
-                key={index}
-                to={item.href}
-                className={`navLink ${
-                  location.pathname === item.href ? "active" : ""
-                }`}
-              >
-                {item.name}
-              </Link>
-            ))}
+          {navigation.map((item, index) => (
+            <Link
+              key={index}
+              to={item.href}
+              className={`navLink ${
+                location.pathname === item.href ? "active" : ""
+              }`}
+            >
+              {item.name}
+            </Link>
+          ))}
         </nav>
       </Header>
 

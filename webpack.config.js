@@ -19,5 +19,9 @@ module.exports = {
 		...plugins,
 		new ESLintPlugin()
 	],
-	optimization: {}
+	// Only wp-scripts' minimizer: it keeps the `translators:` comments that make-pot reads and
+	// leaves the i18n function names unmangled. Its splitChunks stays off, as before.
+	optimization: {
+		minimizer: defaultConfig.optimization.minimizer
+	}
 };
