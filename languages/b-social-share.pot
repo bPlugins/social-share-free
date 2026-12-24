@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Social Share Block – Social Sharing Buttons for Posts and Pages 2.5.1\n"
+"Project-Id-Version: Social Share Block – Social Sharing Buttons for Posts and Pages 2.5.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/b-social-share\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-22T06:56:43+00:00\n"
+"POT-Creation-Date: 2026-12-24T06:49:35+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: b-social-share\n"
@@ -39,182 +39,120 @@ msgstr ""
 msgid "https://bplugins.com"
 msgstr ""
 
-#: inc/class_bssAdmin.php:22
-#: inc/class_bssAdmin.php:23
-#: build/index.js:1
-msgid "Share Analytics"
+#: build/render.php:74
+msgid "Share this page"
 msgstr ""
 
-#: inc/class_bssAdmin.php:25
-msgid "See how often visitors click your share buttons, which networks they prefer and which posts get shared the most."
+#: build/render.php:107
+msgid "Copy link for WeChat"
 msgstr ""
 
-#: inc/class_bssAdmin.php:27
-msgid "Today / 7 / 15 / 30 day share trends"
+#. translators: %s: Social network name, for example Facebook.
+#: build/render.php:110
+#, php-format
+msgid "Share on %s"
 msgstr ""
 
-#: inc/class_bssAdmin.php:28
-#: build/index.js:1
-msgid "Top networks and top shared content"
+#: build/render.php:112
+msgid "Copy link"
 msgstr ""
 
-#: inc/class_bssAdmin.php:29
-msgid "Privacy-friendly: no personal data stored"
-msgstr ""
-
-#: inc/class_bssAdmin.php:33
-#: build/index.js:1
-msgid "Auto Post"
-msgstr ""
-
-#: inc/class_bssAdmin.php:34
-msgid "B Social Share Auto Post"
-msgstr ""
-
-#: inc/class_bssAdmin.php:36
-msgid "Share every new post automatically to your social accounts — no copying links."
-msgstr ""
-
-#: inc/class_bssAdmin.php:38
-msgid "Facebook, LinkedIn, X, Threads, Pinterest, Telegram, Discord, Bluesky & Mastodon"
-msgstr ""
-
-#: inc/class_bssAdmin.php:39
-msgid "Rules, schedules and delivery logs"
-msgstr ""
-
-#: inc/class_bssAdmin.php:40
-msgid "Share templates with smart tags"
-msgstr ""
-
-#: inc/class_bssAdmin.php:44
-#: inc/class_bssAdmin.php:45
-#: build/index.js:1
-msgid "Share Display"
-msgstr ""
-
-#: inc/class_bssAdmin.php:47
-msgid "Show share buttons across your whole site from one screen — inline, in a popup or in a fly-in."
-msgstr ""
-
-#: inc/class_bssAdmin.php:49
-msgid "Auto-insert buttons on posts, pages and WooCommerce products"
-msgstr ""
-
-#: inc/class_bssAdmin.php:50
-msgid "Share popup on scroll, time delay or exit-intent"
-msgstr ""
-
-#: inc/class_bssAdmin.php:51
-msgid "Animated fly-in at the bottom left or right"
-msgstr ""
-
-#: inc/class_bssAdmin.php:68
-#: build/admin-dashboard.js:15
-msgid "Pro"
-msgstr ""
-
-#: inc/class_bssAdmin.php:77
-#: inc/class_bssAdmin.php:78
+#: inc/class_bssAdmin.php:19
+#: inc/class_bssAdmin.php:20
 msgid "Demo & Help"
 msgstr ""
 
-#: inc/class_bssAdmin.php:98
+#: inc/class_bssAdmin.php:36
 msgid "JavaScript is required to load the B Social Share Dashboard."
 msgstr ""
 
-#: inc/class_bssAdmin.php:102
+#: inc/class_bssAdmin.php:40
 msgid "Loading Dashboard..."
 msgstr ""
 
-#: inc/class_bssAdmin.php:125
-msgid "Pro Feature"
-msgstr ""
-
-#: inc/class_bssAdmin.php:134
-msgid "Buy Now"
-msgstr ""
-
-#: inc/class_bssAdmin.php:145
+#: inc/class_bssAdmin.php:48
+#: build/admin-dashboard.js:19
 msgid "Shortcode"
 msgstr ""
 
-#: inc/class_bssAdmin.php:146
+#: inc/class_bssAdmin.php:49
 msgid "Date"
 msgstr ""
 
-#: inc/class_bssAdmin.php:158
+#: inc/class_bssAdmin.php:61
 #: build/shortcode.js:1
 msgid "Copy to Clipboard"
 msgstr ""
 
-#: inc/class_bssPlugin.php:29
-#: inc/class_bssPlugin.php:32
-#: inc/class_bssPlugin.php:34
+#: inc/class_bssPlugin.php:18
+#: inc/class_bssPlugin.php:21
+#: inc/class_bssPlugin.php:23
 msgid "B Social Share"
 msgstr ""
 
-#: inc/class_bssPlugin.php:30
+#: inc/class_bssPlugin.php:19
 msgid "This is a Social Share and SEO-friendly card"
 msgstr ""
 
-#: inc/class_bssPlugin.php:33
+#: inc/class_bssPlugin.php:22
+#: build/admin-dashboard.js:19
 msgid "Social Share"
 msgstr ""
 
-#: inc/class_bssPlugin.php:35
+#: inc/class_bssPlugin.php:24
 msgid "All Social Shares"
 msgstr ""
 
-#: inc/class_bssPlugin.php:36
+#: inc/class_bssPlugin.php:25
 msgid "Add New"
 msgstr ""
 
-#: inc/class_bssPlugin.php:37
+#: inc/class_bssPlugin.php:26
 msgid "Add New Social Share"
 msgstr ""
 
-#: inc/class_bssPlugin.php:38
+#: inc/class_bssPlugin.php:27
 msgid "Edit Social Share"
 msgstr ""
 
-#: inc/class_bssPlugin.php:39
+#: inc/class_bssPlugin.php:28
 msgid "New Social Share"
 msgstr ""
 
-#: inc/class_bssPlugin.php:40
+#: inc/class_bssPlugin.php:29
 msgid "View Social Share"
 msgstr ""
 
-#: inc/class_bssPlugin.php:41
+#: inc/class_bssPlugin.php:30
 msgid "View Social Shares"
 msgstr ""
 
-#: inc/class_bssPlugin.php:42
+#: inc/class_bssPlugin.php:31
 msgid "Search Social Share"
 msgstr ""
 
-#: inc/class_bssPlugin.php:43
+#: inc/class_bssPlugin.php:32
 msgid "Sorry, we couldn't find the ShortCode you are looking for."
 msgstr ""
 
-#: inc/class_bssPlugin.php:44
+#: inc/class_bssPlugin.php:33
 msgid "Parent Social Share"
 msgstr ""
 
-#: inc/class_bssPlugin.php:45
+#: inc/class_bssPlugin.php:34
 msgid "Parent Social Share:"
 msgstr ""
 
-#: inc/class_bssPlugin.php:46
+#: inc/class_bssPlugin.php:35
 msgid "Update Social Share"
 msgstr ""
 
-#: inc/class_bssPlugin.php:107
+#: inc/class_bssPlugin.php:96
 msgid "Please provide a valid numeric ID."
 msgstr ""
 
-#: inc/class_bssPlugin.php:133
+#. translators: %d: Social Share post ID.
+#: inc/class_bssPlugin.php:120
 #, php-format
 msgid "Error: Social Share block with ID %d not found."
 msgstr ""
@@ -347,46 +285,6 @@ msgstr ""
 msgid "Leave a Review"
 msgstr ""
 
-#: build/admin-dashboard.js:4
-msgid "Required"
-msgstr ""
-
-#: build/admin-dashboard.js:4
-msgid "All Blocks"
-msgstr ""
-
-#: build/admin-dashboard.js:4
-msgid "Loading..."
-msgstr ""
-
-#: build/admin-dashboard.js:4
-msgid "Saved successfully!"
-msgstr ""
-
-#: build/admin-dashboard.js:4
-msgid "Failed to save"
-msgstr ""
-
-#: build/admin-dashboard.js:4
-msgid "Saving changes..."
-msgstr ""
-
-#: build/admin-dashboard.js:4
-msgid "Search..."
-msgstr ""
-
-#: build/admin-dashboard.js:4
-msgid "Activate All"
-msgstr ""
-
-#: build/admin-dashboard.js:4
-msgid "Deactivate All"
-msgstr ""
-
-#: build/admin-dashboard.js:4
-msgid "No blocks found matching your search..."
-msgstr ""
-
 #. translators: 1: Number of demos, 2: Demo category name. <search /> is replaced with the search term.
 #: build/admin-dashboard.js:5
 #, js-format
@@ -481,6 +379,7 @@ msgid "Save %d%%"
 msgstr ""
 
 #: build/admin-dashboard.js:10
+#: build/admin-dashboard.js:19
 msgid "Pricing"
 msgstr ""
 
@@ -729,6 +628,10 @@ msgid "Free"
 msgstr ""
 
 #: build/admin-dashboard.js:15
+msgid "Pro"
+msgstr ""
+
+#: build/admin-dashboard.js:15
 msgid "No features match your search."
 msgstr ""
 
@@ -886,6 +789,158 @@ msgid "Upgrade Pro"
 msgstr ""
 
 #: build/admin-dashboard.js:19
+msgid "Welcome"
+msgstr ""
+
+#: build/admin-dashboard.js:19
+msgid "Demos"
+msgstr ""
+
+#: build/admin-dashboard.js:19
+msgid "Feature Comparison"
+msgstr ""
+
+#: build/admin-dashboard.js:19
+msgid "B Social Share is a lightweight and easy-to-use WordPress plugin that allows visitors to share your website pages or posts across popular social networks and messaging platforms. It helps increase your content reach and engagement by making social sharing simple and accessible for users."
+msgstr ""
+
+#: build/admin-dashboard.js:19
+msgid "Start Now"
+msgstr ""
+
+#: build/admin-dashboard.js:19
+msgid "Gutenberg Block"
+msgstr ""
+
+#: build/admin-dashboard.js:19
+msgid "Sharing Icons"
+msgstr ""
+
+#: build/admin-dashboard.js:19
+msgid "Features"
+msgstr ""
+
+#: build/admin-dashboard.js:19
+msgid "Gutenberg"
+msgstr ""
+
+#: build/admin-dashboard.js:19
+msgid "Add the Social Share Block"
+msgstr ""
+
+#: build/admin-dashboard.js:19
+msgid "Open the block editor on any page/post. Click <strong>+</strong> or type <strong>/Social Share</strong>."
+msgstr ""
+
+#: build/admin-dashboard.js:19
+msgid "Open Editor"
+msgstr ""
+
+#: build/admin-dashboard.js:19
+msgid "Choose networks & theme"
+msgstr ""
+
+#: build/admin-dashboard.js:19
+msgid "Select social networks, messenger platforms, and choose a theme."
+msgstr ""
+
+#: build/admin-dashboard.js:19
+msgid "Customize style"
+msgstr ""
+
+#: build/admin-dashboard.js:19
+msgid "Configure alignment, size, gap, margins, borders and shadow."
+msgstr ""
+
+#: build/admin-dashboard.js:19
+msgid "Publish"
+msgstr ""
+
+#: build/admin-dashboard.js:19
+msgid "Hit Publish / Update to see the live sharing buttons on your site."
+msgstr ""
+
+#: build/admin-dashboard.js:19
+msgid "Create sharing config"
+msgstr ""
+
+#: build/admin-dashboard.js:19
+msgid "Go to B Social Share CPT page and add a new sharing button configuration."
+msgstr ""
+
+#: build/admin-dashboard.js:19
+msgid "Create New"
+msgstr ""
+
+#: build/admin-dashboard.js:19
+msgid "Copy shortcode"
+msgstr ""
+
+#: build/admin-dashboard.js:19
+msgid "Copy the shortcode generated for your layout (e.g., <code>[social-share id=\"123\"]</code>) from the list table."
+msgstr ""
+
+#: build/admin-dashboard.js:19
+msgid "All Layouts"
+msgstr ""
+
+#: build/admin-dashboard.js:19
+msgid "Paste anywhere"
+msgstr ""
+
+#: build/admin-dashboard.js:19
+msgid "Paste the shortcode into any post, page, widget, or page builder."
+msgstr ""
+
+#: build/admin-dashboard.js:19
+msgid "Elementor"
+msgstr ""
+
+#: build/admin-dashboard.js:19
+msgid "Copy Shortcode"
+msgstr ""
+
+#: build/admin-dashboard.js:19
+msgid "Create and configure your social share, then copy the shortcode <code>[social-share id=POST_ID]</code> from the list."
+msgstr ""
+
+#: build/admin-dashboard.js:19
+msgid "Open Elementor"
+msgstr ""
+
+#: build/admin-dashboard.js:19
+msgid "Open any page or post with the Elementor Editor."
+msgstr ""
+
+#: build/admin-dashboard.js:19
+msgid "Add Shortcode Widget"
+msgstr ""
+
+#: build/admin-dashboard.js:19
+msgid "Search for the <strong>Shortcode</strong> widget in the Elementor panel and drag it to your section."
+msgstr ""
+
+#: build/admin-dashboard.js:19
+msgid "Paste and Save"
+msgstr ""
+
+#: build/admin-dashboard.js:19
+msgid "Paste your share shortcode into the widget settings and save the page."
+msgstr ""
+
+#: build/admin-dashboard.js:19
+msgid "View More Changelogs"
+msgstr ""
+
+#: build/admin-dashboard.js:19
+msgid "See All Demos"
+msgstr ""
+
+#: build/admin-dashboard.js:19
+msgid "Buy Now ➜"
+msgstr ""
+
+#: build/admin-dashboard.js:19
 msgid "Popular Social Network Icons"
 msgstr ""
 
@@ -963,6 +1018,22 @@ msgstr ""
 
 #: build/admin-dashboard.js:19
 msgid "Share Modal Trigger block – popup share with native & copy link"
+msgstr ""
+
+#: build/admin-dashboard.js:19
+msgid "AI Social Sharing block – summarize or discuss a post in ChatGPT, Claude and other assistants"
+msgstr ""
+
+#: build/admin-dashboard.js:19
+msgid "Share Display – add buttons across the site, in a popup or in a fly-in"
+msgstr ""
+
+#: build/admin-dashboard.js:19
+msgid "Auto Post – publish new posts to your social accounts"
+msgstr ""
+
+#: build/admin-dashboard.js:19
+msgid "Share Analytics – share trends, top networks and top content"
 msgstr ""
 
 #: build/index.js:1
@@ -1343,10 +1414,6 @@ msgid "Icon Color:"
 msgstr ""
 
 #: build/index.js:1
-msgid "Need more block like this? Checkout the bundle ➡ <a>bBlocks</a>"
-msgstr ""
-
-#: build/index.js:1
 #: build/index.js:2
 msgid "Border:"
 msgstr ""
@@ -1476,10 +1543,6 @@ msgid "Reddit"
 msgstr ""
 
 #: build/index.js:1
-msgid "Digg"
-msgstr ""
-
-#: build/index.js:1
 msgid "LiveJournal"
 msgstr ""
 
@@ -1496,10 +1559,6 @@ msgid "Mix"
 msgstr ""
 
 #: build/index.js:1
-msgid "Pocket"
-msgstr ""
-
-#: build/index.js:1
 msgid "Buffer"
 msgstr ""
 
@@ -1512,19 +1571,11 @@ msgid "Meneame"
 msgstr ""
 
 #: build/index.js:1
-msgid "Baidu"
-msgstr ""
-
-#: build/index.js:1
 msgid "Weibo"
 msgstr ""
 
 #: build/index.js:1
 msgid "Xing"
-msgstr ""
-
-#: build/index.js:1
-msgid "RenRen"
 msgstr ""
 
 #: build/index.js:1
@@ -1540,19 +1591,11 @@ msgid "My World@Mail.Ru"
 msgstr ""
 
 #: build/index.js:1
-msgid "Surfingbird"
-msgstr ""
-
-#: build/index.js:1
 msgid "LiveInternet"
 msgstr ""
 
 #: build/index.js:1
 msgid "SMS"
-msgstr ""
-
-#: build/index.js:1
-msgid "Skype"
 msgstr ""
 
 #: build/index.js:1
@@ -1576,6 +1619,46 @@ msgid "LINE"
 msgstr ""
 
 #: build/index.js:1
+msgid "Digg (closed)"
+msgstr ""
+
+#: build/index.js:1
+msgid "Pocket (closed)"
+msgstr ""
+
+#: build/index.js:1
+msgid "Baidu (closed)"
+msgstr ""
+
+#: build/index.js:1
+msgid "RenRen (closed)"
+msgstr ""
+
+#: build/index.js:1
+msgid "Skype (closed)"
+msgstr ""
+
+#: build/index.js:1
+msgid "Surfingbird (closed)"
+msgstr ""
+
+#: build/index.js:1
+msgid "Theme One"
+msgstr ""
+
+#: build/index.js:1
+msgid "Theme Two"
+msgstr ""
+
+#: build/index.js:1
+msgid "Theme Three"
+msgstr ""
+
+#: build/index.js:1
+msgid "Share Display"
+msgstr ""
+
+#: build/index.js:1
 msgid "Auto-insert buttons on posts, pages and products"
 msgstr ""
 
@@ -1584,7 +1667,19 @@ msgid "Share popup and animated fly-ins"
 msgstr ""
 
 #: build/index.js:1
+msgid "Share Analytics"
+msgstr ""
+
+#: build/index.js:1
 msgid "Share trends for 7 / 15 / 30 days"
+msgstr ""
+
+#: build/index.js:1
+msgid "Top networks and top shared content"
+msgstr ""
+
+#: build/index.js:1
+msgid "Auto Post"
 msgstr ""
 
 #: build/index.js:1
@@ -1633,10 +1728,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Row Gap:"
-msgstr ""
-
-#: build/index.js:1
-msgid "Premium Themes, Floating Social Share Button, and Static Total Share Counter features are available in the Premium version."
 msgstr ""
 
 #: build/index.js:1
@@ -1690,23 +1781,11 @@ msgid "Background:"
 msgstr ""
 
 #: build/index.js:2
-msgid "Premium Icon Color and Hover Background features are available in the Premium version."
-msgstr ""
-
-#: build/index.js:2
 msgid "Padding:"
 msgstr ""
 
 #: build/index.js:2
-msgid "Social Share Label is available in the Premium version."
-msgstr ""
-
-#: build/index.js:2
 msgid "Space Between:"
-msgstr ""
-
-#: build/index.js:2
-msgid "Premium Hover Animation and Hover Border features are available in the Premium version."
 msgstr ""
 
 #: build/index.js:2
@@ -1729,8 +1808,37 @@ msgstr ""
 msgid "Social Icons in right"
 msgstr ""
 
+#: build/index.js:2
 #: build/shortcode.js:1
 msgid "Copied Successfully!"
+msgstr ""
+
+#: build/index.js:2
+msgid "Copy To Clipboard"
+msgstr ""
+
+#: build/index.js:2
+msgid "Copy the shortcode and use it anywhere."
+msgstr ""
+
+#: build/view.js:1
+msgid "Failed to copy link. Please copy it manually."
+msgstr ""
+
+#: build/view.js:1
+msgid "Clipboard API not supported. Please copy the URL manually."
+msgstr ""
+
+#: build/view.js:1
+msgid "Link copied to clipboard!"
+msgstr ""
+
+#: build/view.js:1
+msgid "Link copied. Paste it in WeChat to share."
+msgstr ""
+
+#: build/view.js:1
+msgid "This service has closed, so the link was copied instead."
 msgstr ""
 
 #: build/block.json

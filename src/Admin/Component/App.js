@@ -8,7 +8,6 @@ import {
 // The free variants (bpl-tools 2.1.0 and 3.1.0): no plan flag, Pro ad panel,
 // Pro badge or Pro modal in this bundle (WordPress.org guideline 5).
 import Welcome from "../../../../bpl-tools/Admin/Welcome/Free";
-import BlocksFree from "../../../../bpl-tools/Admin/Blocks/Free";
 import Demos from "../../../../bpl-tools/Admin/Demos";
 // PricingBase and FeatureCompareBase take the plan data from the plugin
 // (productInfo), so the dashboard makes no request to the bPlugins API. Our
@@ -19,14 +18,10 @@ import OurPlugins from "../../../../bpl-tools/Admin/OurPlugins";
 
 import Layout from "./Layout";
 import { demoInfo, pricingInfo, productInfo, welcomeInfo } from '../utilsData/data';
-import blocks from '../utilsData/blocks';
-import useBlocksSettings from '../utilsData/useBlocksSettings';
 
 
 const App = (props) => {
-  const { adminUrl, action, nonce } = props;
-
-  const { data, internalStatus, saveToBackend } = useBlocksSettings(action, nonce);
+  const { adminUrl } = props;
 
   return (
     <Router>
@@ -35,18 +30,6 @@ const App = (props) => {
           <Route index element={<Welcome {...props} {...welcomeInfo(adminUrl)} />} />
 
           <Route path="welcome" element={<Welcome {...props} {...welcomeInfo(adminUrl)} />} />
-
-          <Route
-            path="blocks"
-            element={
-              <BlocksFree
-                disabledBlocks={data}
-                onChange={saveToBackend}
-                allBlocks={blocks}
-                status={internalStatus}
-              />
-            }
-          />
 
           <Route
             path="demos"

@@ -1,15 +1,16 @@
+import { __ } from "@wordpress/i18n";
 import { Outlet, Link, useLocation } from "react-router-dom";
 
 // The free header (bpl-tools 2.1.0): "Our Plugins" and "Upgrade Pro", no plan flag.
 import Header from "../../../../bpl-tools/Admin/Header/Free";
 
 // The free plugin has no licence to activate, so there is no Activation tab.
+// Its one block is always on, so there is no Blocks tab either.
 const navigation = [
-  { name: "Welcome", href: "/welcome" },
-  { name: "Blocks", href: "/blocks" },
-  { name: "Demos", href: "/demos" },
-  { name: "Pricing", href: "/pricing" },
-  { name: "Feature Comparison", href: "/feature-comparison" },
+  { name: __("Welcome", "b-social-share"), href: "/welcome" },
+  { name: __("Demos", "b-social-share"), href: "/demos" },
+  { name: __("Pricing", "b-social-share"), href: "/pricing" },
+  { name: __("Feature Comparison", "b-social-share"), href: "/feature-comparison" },
 ];
 
 const Layout = (props) => {

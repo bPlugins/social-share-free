@@ -1,10 +1,22 @@
 {
-	"name": "social-share",
-	"version": "2.2.2",
+	"name": "b-social-share",
+	"version": "2.5.2",
 	"description": "Share your website/website-page link to social networks and mobile messengers",
-	"author": "The WordPress Contributors",
+	"author": "bPlugins",
 	"license": "GPL-3.0-or-later",
 	"main": "build/index.js",
+	"files": [
+		"assets",
+		"build",
+		"inc",
+		"languages",
+		"index.php",
+		"plugin.php",
+		"uninstall.php",
+		"readme.txt",
+		"changelog.txt",
+		"LICENSE.txt"
+	],
 	"scripts": {
 		"packages-update": "wp-scripts packages-update",
 		"lint": "eslint src",
@@ -16,13 +28,13 @@
 		"i18n-pot": "wp i18n make-pot . languages/b-social-share.pot --slug=b-social-share --domain=b-social-share --exclude=src,node_modules,b-social-share",
 		"i18n-json": "wp i18n make-json languages/ --no-purge",
 		"i18n-mo": "wp i18n make-mo languages/",
-		"i18n": "npm run i18n-pot && npm run i18n-json && npm run i18n-mo",
+		"i18n": "npm run i18n-pot",
 		"plugin-zip": "wp-scripts plugin-zip",
 		"bundle": "npm run lint && npm run build && npm run i18n && npm run plugin-zip"
 	},
 	"dependencies": {
-		"immer": "^11.1.8",
-		"react-router-dom": "^7.15.0"
+		"immer": "^11.2.26",
+		"react-router-dom": "^7.18.8"
 	},
 	"devDependencies": {
 		"@wordpress/scripts": "^27.9.0",

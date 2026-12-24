@@ -1,4 +1,5 @@
 import { createRoot } from 'react-dom/client';
+import { __ } from '@wordpress/i18n';
 import './style.scss';
 import Style from './Components/Common/Style';
 
@@ -11,6 +12,11 @@ document.addEventListener('DOMContentLoaded', () => {
 			const attributes = JSON.parse(socialShareEl.dataset.attributes);
 
 			const bssbStyle = socialShareEl.querySelector(`.bssbStyle`);
+
+			// Pages cached before 2.5.2 have only the old icon classes; the styles need the new ones
+			socialShareEl.querySelectorAll('.bssbSocialShare > li:not(.bssb-icon)').forEach(li => {
+				[...li.classList].filter(name => /^icon(-\d+)?$/.test(name)).forEach(name => li.classList.add(`bssb-${name}`));
+			});
 
 			createRoot(bssbStyle).render(
 				<>
@@ -29,11 +35,12 @@ document.addEventListener('DOMContentLoaded', () => {
 	});
 
 	// Modern Toast Notification for premium user feedback
-	function showToast(message) {
+	function getToast() {
 		let toast = document.getElementById('bssb-toast-notification');
 		if (!toast) {
 			toast = document.createElement('div');
 			toast.id = 'bssb-toast-notification';
+			toast.setAttribute('role', 'status');
 			toast.style.position = 'fixed';
 			toast.style.bottom = '40px';
 			toast.style.left = '50%';
@@ -56,6 +63,17 @@ document.addEventListener('DOMContentLoaded', () => {
 			document.body.appendChild(toast);
 		}
 
+		return toast;
+	}
+
+	// Screen readers announce a message only when its status element was on the page beforehand
+	if (socialShareEls.length) {
+		getToast();
+	}
+
+	function showToast(message) {
+		const toast = getToast();
+
 		toast.textContent = message;
 		// Force standard layout reflow
 		toast.offsetHeight;
@@ -67,6 +85,41 @@ document.addEventListener('DOMContentLoaded', () => {
 			toast.style.transform = 'translateX(-50%) translateY(20px)';
 		}, 3000);
 	}
+
+	// Copies the page address and tells the visitor what happened
+	function copyLink(message) {
+		if (navigator.clipboard && navigator.clipboard.writeText) {
+			navigator.clipboard.writeText(window.location.href).then(() => {
+				showToast(message);
+			}).catch(err => {
+				console.error('Could not copy link: ', err);
+				showToast(__('Failed to copy link. Please copy it manually.', 'b-social-share'));
+			});
+		} else {
+			showToast(__('Clipboard API not supported. Please copy the URL manually.', 'b-social-share'));
+		}
+	}
+
+	// Services whose share page no longer exists. The editor stopped offering them in 2.5.2;
+	// the buttons of blocks saved earlier copy the link instead of opening an error page.
+	const closedNetworks = ['digg', 'pocket', 'baidu', 'renren', 'skype', 'surfingbird'];
+
+	// Enter and Space work like a click on the focused button
+	document.addEventListener('keydown', (event) => {
+		if (event.key !== 'Enter' && event.key !== ' ') return;
+		if (event.ctrlKey || event.altKey || event.metaKey) return;
+
+		const shareLi = event.target.closest?.('.bssbSocialShare li[data-social]');
+		if (!shareLi) return;
+
+		// Stops Space from scrolling the page
+		event.preventDefault();
+
+		// A held key repeats; share only once
+		if (!event.repeat) {
+			shareLi.click();
+		}
+	});
 
 	// Global delegated event listener for social share buttons
 	document.addEventListener('click', (event) => {
@@ -86,16 +139,18 @@ document.addEventListener('DOMContentLoaded', () => {
 		const image = imageLink ? encodeURIComponent(imageLink.getAttribute('href')) : '';
 
 		if (network === 'copy') {
-			if (navigator.clipboard && navigator.clipboard.writeText) {
-				navigator.clipboard.writeText(window.location.href).then(() => {
-					showToast('Link copied to clipboard!');
-				}).catch(err => {
-					console.error('Could not copy link: ', err);
-					showToast('Failed to copy link. Please copy it manually.');
-				});
-			} else {
-				showToast('Clipboard API not supported. Please copy the URL manually.');
-			}
+			copyLink(__('Link copied to clipboard!', 'b-social-share'));
+			return;
+		}
+
+		// WeChat has no share address for websites, so the visitor pastes the link in the app
+		if (network === 'wechat') {
+			copyLink(__('Link copied. Paste it in WeChat to share.', 'b-social-share'));
+			return;
+		}
+
+		if (closedNetworks.includes(network)) {
+			copyLink(__('This service has closed, so the link was copied instead.', 'b-social-share'));
 			return;
 		}
 
@@ -128,26 +183,17 @@ document.addEventListener('DOMContentLoaded', () => {
 			case 'reddit':
 				shareUrl = `https://reddit.com/submit?url=${url}&title=${title}`;
 				break;
-			case 'digg':
-				shareUrl = `https://digg.com/submit?url=${url}&title=${title}`;
-				break;
 			case 'livejournal':
 				shareUrl = `https://livejournal.com/update.bml?event=${url}&subject=${title}`;
 				break;
 			case 'evernote':
 				shareUrl = `https://www.evernote.com/clip.action?url=${url}&title=${title}&body=${description}`;
 				break;
-			case 'delicious':
-				shareUrl = `https://del.icio.us/save?url=${url}&title=${title}`;
-				break;
 			case 'flipboard':
 				shareUrl = `https://share.flipboard.com/bookmarklet/popout?ext=sharethis&title=${title}&url=${url}&v=2`;
 				break;
 			case 'mix':
 				shareUrl = `https://mix.com/mixit?su=submit&url=${url}`;
-				break;
-			case 'pocket':
-				shareUrl = `https://getpocket.com/save?url=${url}&title=${title}`;
 				break;
 			case 'buffer':
 				shareUrl = `https://buffer.com/add?url=${url}&text=${title}`;
@@ -158,17 +204,11 @@ document.addEventListener('DOMContentLoaded', () => {
 			case 'meneame':
 				shareUrl = `https://www.meneame.net/submit?url=${url}`;
 				break;
-			case 'baidu':
-				shareUrl = `https://cang.baidu.com/do/add?iu=${url}&it=${title}&dc=${description}&fr=ien`;
-				break;
 			case 'weibo':
 				shareUrl = `https://service.weibo.com/share/share.php?url=${url}&title=${title}`;
 				break;
 			case 'xing':
 				shareUrl = `https://www.xing.com/spi/shares/new?url=${url}`;
-				break;
-			case 'renren':
-				shareUrl = `http://share.renren.com/share/buttonshare.do?url=${url}&title=${title}`;
 				break;
 			case 'vkontakte':
 				shareUrl = `https://vk.com/share.php?url=${url}&title=${title}&image=${image}`;
@@ -179,18 +219,12 @@ document.addEventListener('DOMContentLoaded', () => {
 			case 'moimir':
 				shareUrl = `https://connect.mail.ru/share?url=${url}&title=${title}&description=${description}&imageurl=${image}`;
 				break;
-			case 'surfingbird':
-				shareUrl = `https://surfingbird.ru/share?url=${url}&title=${title}&description=${description}`;
-				break;
 			case 'liveinternet':
 				shareUrl = `http://www.liveinternet.ru/journal_post.php?action=n_add&cnurl=${url}&cntitle=${title}`;
 				break;
 			case 'sms':
 				shareUrl = `sms:?&body=${url}`;
 				target = '_self';
-				break;
-			case 'skype':
-				shareUrl = `https://web.skype.com/share?url=${url}`;
 				break;
 			case 'telegram':
 				shareUrl = `https://t.me/share/url?url=${url}&text=${title}`;
@@ -201,9 +235,6 @@ document.addEventListener('DOMContentLoaded', () => {
 				break;
 			case 'whatsapp':
 				shareUrl = `https://api.whatsapp.com/send?text=${title}%20${url}`;
-				break;
-			case 'wechat':
-				shareUrl = `https://chart.apis.google.com/chart?cht=qr&chs=196x196&chld=Q%7C0&chl=${url}`;
 				break;
 			case 'line':
 				shareUrl = `line://msg/text/${url}`;

@@ -5,22 +5,11 @@ if (!class_exists('BSSB_Plugin')) {
     {
         public function __construct()
         {
-            add_action('init', [$this, 'bssb_load_textdomain']);
             add_action('init', [$this, 'bssb_register_block']);
             add_action('init', [__CLASS__, 'bssb_social_share_block_post_type']);
             add_action('plugins_loaded', [$this, 'bssb_plugins_dependency']);
             add_shortcode('social-share', [$this, 'bssb_shortcode_handler']);
-            add_action('save_post_social_share_cpt', [$this, 'bssb_clear_shortcode_cache'], 10, 1);
             add_action('wp_enqueue_scripts', [$this, 'bssb_enqueue_shortcode_assets']);
-        }
-
-        public function bssb_load_textdomain()
-        {
-            load_plugin_textdomain(
-                'b-social-share',
-                false,
-                plugin_basename(dirname(__DIR__)) . '/languages'
-            );
         }
 
         public static function bssb_social_share_block_post_type()
@@ -107,12 +96,8 @@ if (!class_exists('BSSB_Plugin')) {
                 return '<p>' . esc_html__('Please provide a valid numeric ID.', 'b-social-share') . '</p>';
             }
 
-            $cache_key = 'bssb_shortcode_' . $bssb_post_id;
-            $output = get_transient($cache_key);
-            if (false !== $output) {
-                return $output;
-            }
-
+            // Rendered on every call, not cached: the HTML carries the block's unique ID, and a cached
+            // copy would repeat an ID already used on the page and mix up the styles of two layouts.
             $post = get_post($bssb_post_id);
             
             if (!$post || $post->post_type !== 'social_share_cpt' || $post->post_status !== 'publish') {
@@ -130,17 +115,15 @@ if (!class_exists('BSSB_Plugin')) {
                     }
                 }
                 if (!$found) {
-                    $output = '<p>' . sprintf(esc_html__('Error: Social Share block with ID %d not found.', 'b-social-share'), $bssb_post_id) . '</p>';
+                    $output = '<p>' . sprintf(
+                        /* translators: %d: Social Share post ID. */
+                        esc_html__('Error: Social Share block with ID %d not found.', 'b-social-share'),
+                        $bssb_post_id
+                    ) . '</p>';
                 }
             }
 
-            set_transient($cache_key, $output, HOUR_IN_SECONDS);
             return $output;
         }
-
-        public function bssb_clear_shortcode_cache($post_id)
-        {
-            delete_transient('bssb_shortcode_' . $post_id);
-         }
     }
 }

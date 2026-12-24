@@ -8,6 +8,31 @@ const plugins = defaultConfig.plugins.filter(p => {
 	return true;
 });
 
+// The shared bpl-tools styles use the same names in every bPlugins plugin. Give this plugin's copy
+// its own names, so two plugins never restyle each other's block icons or animations.
+const prefixSharedNames = {
+	postcssPlugin: 'bssb-prefix-shared-names',
+	Once(root) {
+		const rename = str => str.replace(/\b(?:bPl|bpl)(?=[A-Z])/g, 'bssb');
+
+		root.walkAtRules(/keyframes$/, rule => {
+			rule.params = rename(rule.params);
+		});
+		root.walkDecls(/^(-webkit-)?animation(-name)?$/, decl => {
+			decl.value = rename(decl.value);
+		});
+		root.walkRules(/\.bPlBlockIcon\b/, rule => {
+			rule.selector = rule.selector.replace(/\.bPlBlockIcon\b/g, '.bssbBlockIcon');
+		});
+	}
+};
+
+defaultConfig.module.rules.forEach(({ use }) => {
+	(Array.isArray(use) ? use : []).forEach(({ options }) => {
+		options?.postcssOptions?.plugins?.unshift(prefixSharedNames);
+	});
+});
+
 module.exports = {
 	...defaultConfig,
 	entry: {

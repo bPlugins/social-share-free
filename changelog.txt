@@ -1,0 +1,84 @@
+=== Social Share Block – Social Sharing Buttons for Posts and Pages ===
+
+Older releases. The latest ones are in readme.txt.
+
+== Changelog ==
+
+= 2.5.1 - 2026-12-02 =
+* New: Black Friday deal page under the Social Share menu (free version only, hidden automatically after the sale ends).
+* Update: Black Friday sale extended to December 7, 2026 for the admin banner and the plugins-list link.
+* Update: The sale banner and plugins-list link now open the in-dashboard deal page.
+* Fix: Safer admin dashboard data loading, so empty or invalid data no longer breaks the dashboard.
+* Security: Fixed a CSS injection issue (Author+) where the block's style values (icon colour and gradient, background, border and shadow) were written into the front-end stylesheet without validation. Each value is now validated as a value of its CSS property in both the editor and the front end. Existing blocks keep their styles. Thanks to Yousef Shanableh for responsibly reporting this through WPScan.
+
+= 2.5.0 - 2026-11-18 =
+* New: Share Analytics, Auto Post and Share Display menus with a preview of each Pro screen.
+* Pro: AI Social Sharing block added to the dashboard Blocks list (Pro).
+* New: Pro features panel in the Social Share block settings sidebar.
+* Update SDK and Add Discount Banner.
+* Pro: Share Display — auto-insert share buttons, share popup and animated fly-ins from one screen.
+* Pro: Auto Post — publish new posts to Facebook, LinkedIn, X, Threads, Pinterest, Telegram, Discord, Bluesky and Mastodon.
+* Pro: Share Analytics — share trends, top networks and top shared content.
+* Pro: AI Social Sharing block — ChatGPT, Claude, Perplexity, Google AI, Grok and Mistral.
+
+= 2.4.0 - 2026-07-22 =
+* Pro: Added 10 Gutenberg blocks to the Pro version:
+    * Share Locker: Lock content until the visitor shares to a specified number of networks.
+    * Floating Share Bar: Display sharing buttons with site-wide, home page only, or page-specific visibility controls.
+    * Click to Chat: Direct chat links (WhatsApp, Telegram, Viber, Skype, etc.) with site-wide or page-specific visibility rules.
+    * QR Code Share: Responsive shareable QR codes with device-specific width/height (Desktop, Tablet, Mobile).
+    * Highlight to Share: Redesigned network manager with custom per-network values (Twitter/X handle, email, WhatsApp, subreddit).
+    * Follow Buttons: Social media profile follow buttons with in-editor management (add, edit, duplicate, reorder).
+    * Click to Share: Custom call-to-action boxes to easily share snippet texts.
+    * Share Card: Premium templates and cards to showcase sharing buttons beautifully.
+    * Share Count Total: Aggregate social share counter to display social proof.
+    * Share Modal Trigger: Pop-up modal containing sharing buttons triggered by user click.
+* Fix: Synchronized plugin version metadata across the main plugin header, block metadata, and readme.
+* Tweak: Improved UI styling, security escaping, and overall code quality across all blocks.
+* Pro: Highlight to Share — redesigned network manager (add, remove, reorder, change networks) plus an optional per-network share value (Twitter/X handle, recipient email, WhatsApp number, subreddit).
+* Tweak: Minor UI, escaping, and code-quality improvements across blocks.
+
+= 2.2.3 - 2026-07-14 =
+* Update: Improved Admin Dashboard.
+* Fixed: style and assets loading performance issue.
+
+= 2.2.2 - 2026-05-20 =
+* Fix: Removed all premium/trialware feature gating
+* Fix: Added source code repository link in readme
+* Fix: Corrected "Requires at least" version formatting to use major version numbers
+* Fix: Removed disallowed remote external script dependencies and loaded them locally
+* Fix: Added proper output escaping to shortcode callback return values for better security
+* Fix: Added `ABSPATH` checks to prevent direct file access in executable PHP files
+
+= 2.2.0 - 2026-03-29 =
+* **Update:** Improved block sidebar user interface for better usability
+* **Update:** Added new style customization options
+* **Update:** Minor UI improvements and code optimization
+
+= 2.0.1 =
+* Add New Dashboard
+
+= 2.0.0 - 2026-02-05 =
+* Updated with new a lot features and major updates of the plugin
+
+= 1.0.6 - 4 Aug 24 =
+* Add translate feature
+
+= 1.0.5 =
+* Add translate feature
+
+= 1.0.4 =
+* Social Item Overflow fix
+
+= 1.0.3 =
+* Reduce PHP Code
+* Performance improvement
+
+= 1.0.2 =
+* Reduce PHP Code.
+
+= 1.0.1 =
+* Performance improvement.
+
+= 1.0.0 =
+* Initial Release.

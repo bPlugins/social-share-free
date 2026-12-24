@@ -11,7 +11,7 @@ const SocialShare = ({ attributes, isBackend = false, custom }) => <ul className
 						custom.setActiveIndex(index);
 					}
 				}}
-				className={`icon  icon-${index} ${isBackend && index === custom.activeIndex ? '' : ''}`}	
+				className={`bssb-icon bssb-icon-${index} icon icon-${index}`}	
 			>
 
 				<a data-social={network}>

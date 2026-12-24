@@ -14,7 +14,7 @@
         border-radius: 3px;
     }
 
-    .tooltip {
+    .bssb-tooltip {
         visibility: hidden;
         width: 140px;
         background-color: #555;
@@ -42,7 +42,7 @@
         }
     }
 
-    &:hover .tooltip {
+    &:hover .bssb-tooltip {
         visibility: visible;
         opacity: 1;
     }

@@ -3,13 +3,13 @@ import { AlignmentToolbar, BlockControls, InspectorControls } from '@wordpress/b
 import { PanelBody, PanelRow,  ToggleControl, Button, Dashicon, __experimentalUnitControl as UnitControl , TabPanel, SelectControl } from '@wordpress/components';
 import { produce } from 'immer';
 
-import { Label, Background, BBlocksAds, Notice, HelpPanel, IconControl, InlineDetailMediaUpload } from '../../../../../bpl-tools/Components';
+import { Label, Background, HelpPanel, IconControl, InlineDetailMediaUpload } from '../../../../../bpl-tools/Components';
 import { BorderControl, ShadowControl } from '../../../../../bpl-tools/Components/Deprecated';
 import { gearIcon } from '../../../../../bpl-tools/utils/icons';
 import { pxUnit, perUnit, emUnit } from '../../../../../bpl-tools/utils/options';
 import { primaryColor } from '../../../../../bpl-tools/utils/data';
 
-import { themes, networkTypes, socialNetworks, mobileNetworks, iconClassList, iconColorList, isUpIconList, toolTipPresets, generalStyleTabs } from '../../../utils/options';
+import { themes, networkTypes, socialNetworks, mobileNetworks, closedNetworks, iconClassList, iconColorList, isUpIconList, toolTipPresets, generalStyleTabs } from '../../../utils/options';
 import { compareAndReturn } from '../../../utils/functions';
 import BlockPreview from '../../../utils/panel/BlockPreview';
 import ProFeatures from './ProFeatures';
@@ -108,9 +108,6 @@ const Settings = ({ attributes, setAttributes, activeIndex, setActiveIndex }) =>
 
 	return <>
 		<InspectorControls>
-			<div className='bPlInspectorInfo'>
-				<BBlocksAds />
-			</div>
 			<TabPanel className='bPlTabPanel' activeClass='activeTab' tabs={generalStyleTabs}>{tab => <>
 				{'general' === tab.name && <>
 					<HelpPanel slug='b-social-share' docsLink='https://bblockswp.com/docs/social-share-block' />
@@ -177,8 +174,6 @@ const Settings = ({ attributes, setAttributes, activeIndex, setActiveIndex }) =>
 						}
 					</PanelBody>
 
-					<Notice status='premium' isIcon={true}>{__('Premium Themes, Floating Social Share Button, and Static Total Share Counter features are available in the Premium version.', 'b-social-share')}</Notice>
-
 					<PanelBody className='bPlPanelBody addRemoveItems editItem' title={__('Add or Remove socials', 'b-social-share')}>
 						{null !== activeIndex && <>
 							<h3 className='bplItemTitle'>{sprintf(
@@ -211,7 +206,10 @@ const Settings = ({ attributes, setAttributes, activeIndex, setActiveIndex }) =>
 										['isUpIcon', compareAndReturn(val, isUpIconList)]
 									];
 									updateSocialByParams(params);
-								}} options={'mobileMessenger' === networkType ? mobileNetworks : socialNetworks} />
+								}} options={[
+									...('mobileMessenger' === networkType ? mobileNetworks : socialNetworks),
+									...closedNetworks.filter(({ value }) => value === network)
+								]} />
 							</PanelRow>
 
 							<ToggleControl className='mt20' label={__('Upload Icon?', 'b-social-share')} checked={isUpIcon} onChange={val => updateSocial('isUpIcon', val)} />
@@ -244,18 +242,14 @@ const Settings = ({ attributes, setAttributes, activeIndex, setActiveIndex }) =>
 					<PanelBody className='bPlPanelBody' title={__('Social Icon Style', 'b-social-share')}  >
 
 						<Background label={__('Background:', 'b-social-share')} value={background} onChange={val => setAttributes({ background: val })} />
-						<Notice status='premium' isIcon={true}>{__('Premium Icon Color and Hover Background features are available in the Premium version.', 'b-social-share')}</Notice>
 
 						<UnitControl className='mt20' label={__('Size:', 'b-social-share')} labelPosition='left' value={size} onChange={val => setAttributes({ size: val })} units={[pxUnit(), perUnit(), emUnit()]} />
 
 						<UnitControl className='mt20' label={__('Padding:', 'b-social-share')} labelPosition='left' value={padding} onChange={val => setAttributes({ padding: val })} units={[pxUnit(), perUnit(), emUnit()]} />
 
-						<Notice status='premium' isIcon={true}>{__('Social Share Label is available in the Premium version.', 'b-social-share')}</Notice>
-
 						<UnitControl className='mt20' label={__('Space Between:', 'b-social-share')} labelPosition='left' value={margin} onChange={val => setAttributes({ margin: val })} units={[pxUnit(), perUnit(), emUnit()]} />
 
 						<BorderControl label={__('Border:', 'b-social-share')} value={border} onChange={val => setAttributes({ border: val })} defaults={{ radius: '50%' }} />
-						<Notice status='premium' isIcon={true}>{__('Premium Hover Animation and Hover Border features are available in the Premium version.', 'b-social-share')}</Notice>
 
 						<ShadowControl label={__('Shadow:', 'b-social-share')} value={shadow} onChange={val => setAttributes({ shadow: val })} />
 					</PanelBody>

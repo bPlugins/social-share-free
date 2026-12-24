@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { __ } from "@wordpress/i18n";
 import "./FrontShortStyle.scss"; 
 
 const FrontShortCode = ({ shortCode }) => {
@@ -21,7 +22,7 @@ const handleCopy = (e) => {
     setCopied(true);
 
     if (tooltip.current) {
-      tooltip.current.innerHTML = "Copied Successfully!";
+      tooltip.current.textContent = __("Copied Successfully!", "b-social-share");
       tooltip.current.classList.add("copied");
     }
 
@@ -29,7 +30,7 @@ const handleCopy = (e) => {
       setCopied(false);
 
       if (tooltip.current) {
-        tooltip.current.innerHTML = "Copy To Clipboard";
+        tooltip.current.textContent = __("Copy To Clipboard", "b-social-share");
         tooltip.current.classList.remove("copied");
       }
     }, 1500);
@@ -62,14 +63,14 @@ const handleCopy = (e) => {
 };
 
   return (
-    <div className="pfbFrontShortCode">
-      <div className="pfbFrontShortCodeInner">
-        <div className="pfbFrontShortCodeInputWrapper">
-          <span ref={tooltip} className="tooltip">
-            Copy To Clipboard
+    <div className="bssbShortCode">
+      <div className="bssbShortCodeInner">
+        <div className="bssbShortCodeInputWrapper">
+          <span ref={tooltip} className="bssb-tooltip">
+            {__("Copy To Clipboard", "b-social-share")}
           </span>
 
-          <div className="pfbFrontShortCodeInput">
+          <div className="bssbShortCodeInput">
             <input
               ref={inputRef}
               readOnly
@@ -78,7 +79,7 @@ const handleCopy = (e) => {
             />
           </div>
 
-          <div className="pfbFrontShortCodeCopyBtn" onClick={handleCopy}>
+          <div className="bssbShortCodeCopyBtn" onClick={handleCopy}>
             {copied ? (
               "✓"
             ) : (
@@ -98,8 +99,8 @@ const handleCopy = (e) => {
             )}
           </div>
         </div>
-        <div className="pfbFrontShortCodeHeader">
-          <span>Copy the shortcode and use it anywhere.</span>
+        <div className="bssbShortCodeHeader">
+          <span>{__("Copy the shortcode and use it anywhere.", "b-social-share")}</span>
         </div>
       </div>
     </div>

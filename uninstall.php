@@ -10,24 +10,41 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 	exit;
 }
 
+/*
+ * The Pro version keeps its layouts in the same post type. When another copy of the plugin
+ * (Pro, whatever its folder is called) is still installed, keep everything: the layouts and
+ * their shortcodes belong to that copy now.
+ */
+if ( ! function_exists( 'get_plugins' ) ) {
+	require_once ABSPATH . 'wp-admin/includes/plugin.php';
+}
+
+foreach ( get_plugins() as $bssb_plugin_file => $bssb_plugin_data ) {
+	if ( WP_UNINSTALL_PLUGIN !== $bssb_plugin_file && 'b-social-share' === $bssb_plugin_data['TextDomain'] ) {
+		return;
+	}
+}
+
 // Delete custom post type posts correctly using wp_delete_post loop to trigger hooks and cleanup relations.
+// Every status is named, because 'any' leaves out trashed layouts.
 $bssb_posts = get_posts( [
 	'post_type'        => 'social_share_cpt',
-	'post_status'      => 'any',
+	'post_status'      => array_keys( get_post_stati() ),
 	'numberposts'      => -1,
 	'fields'           => 'ids',
 ] );
 
 if ( ! empty( $bssb_posts ) ) {
 	foreach ( $bssb_posts as $bssb_post_id ) {
-		// Cached shortcode output of this layout (BSSB_Plugin::bssb_shortcode_handler).
+		// Shortcode output cached by versions before 2.5.2.
 		delete_transient( 'bssb_shortcode_' . $bssb_post_id );
 		wp_delete_post( $bssb_post_id, true );
 	}
 }
 
 /*
- * Freemius Lite keeps one shared option for every bPlugins plugin that bundles it,
+ * Data left by older versions, which bundled the Freemius Lite SDK. The SDK keeps one
+ * shared option for every bPlugins plugin that bundles it,
  * keyed by plugin slug. Remove only this plugin's entries, so the opt-in choices of
  * the other bPlugins plugins on the site stay as they are. The shared option and
  * the site's unique ID go only when no plugin is left in it.

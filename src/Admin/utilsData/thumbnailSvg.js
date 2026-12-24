@@ -37,7 +37,7 @@ export const dashboardThumbnail = `<svg xmlns="http://www.w3.org/2000/svg" viewB
       <stop offset="0%" stop-color="#0a66c2" stop-opacity="0.15" />
       <stop offset="100%" stop-color="#0a66c2" stop-opacity="0.02" />
     </linearGradient>
-    <linearGradient id="floatingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+    <linearGradient id="copyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#a855f7" stop-opacity="0.15" />
       <stop offset="100%" stop-color="#a855f7" stop-opacity="0.02" />
     </linearGradient>
@@ -115,13 +115,11 @@ export const dashboardThumbnail = `<svg xmlns="http://www.w3.org/2000/svg" viewB
         <text x="34" y="20" class="text-pill" fill="#5ea9f8">LinkedIn</text>
       </g>
 
-      <!-- Pill 5: Sidebar Layout -->
+      <!-- Pill 5: Copy Link -->
       <g transform="translate(0, 84)">
-        <rect width="115" height="32" rx="16" fill="url(#floatingGrad)" stroke="#a855f7" stroke-width="1.5" />
-        <rect x="10" y="8" width="6" height="16" rx="1" fill="#a855f7" />
-        <rect x="20" y="8" width="6" height="4" rx="0.5" fill="#a855f7" fill-opacity="0.6" />
-        <rect x="20" y="14" width="6" height="4" rx="0.5" fill="#a855f7" fill-opacity="0.6" />
-        <text x="32" y="20" class="text-pill" fill="#c084fc">Floating Bar</text>
+        <rect width="115" height="32" rx="16" fill="url(#copyGrad)" stroke="#a855f7" stroke-width="1.5" />
+        <path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z" fill="#a855f7" transform="scale(0.8) translate(10, 8)" />
+        <text x="34" y="20" class="text-pill" fill="#c084fc">Copy Link</text>
       </g>
 
       <!-- Pill 6: Shortcode -->
@@ -145,7 +143,7 @@ export const dashboardThumbnail = `<svg xmlns="http://www.w3.org/2000/svg" viewB
 
       <!-- Stat 2 -->
       <g transform="translate(115, 0)">
-        <text class="text-stat-num" x="0" y="0">6+</text>
+        <text class="text-stat-num" x="0" y="0">4</text>
         <text class="text-stat-lbl" x="0" y="18">Preset Themes</text>
       </g>
 
@@ -168,25 +166,15 @@ export const dashboardThumbnail = `<svg xmlns="http://www.w3.org/2000/svg" viewB
       <text x="157.5" y="15" font-family="'Inter', sans-serif" font-weight="700" font-size="10" fill="#9da0c2" text-anchor="middle">Shortcode</text>
     </g>
 
-    <!-- Mini Analytics Panel -->
+    <!-- Custom Colors Panel -->
     <g transform="translate(0, 380)">
-      <text x="0" y="10" font-family="'Inter', sans-serif" font-weight="700" font-size="10" fill="#7a7ba3" letter-spacing="0.5">SHARE STATISTICS</text>
-      <!-- Charts bar graphics -->
-      <g transform="translate(0, 18)">
-        <rect x="0" y="15" width="16" height="25" rx="3" fill="#1f185c" />
-        <rect x="0" y="25" width="16" height="15" rx="3" fill="#00f2fe" />
-
-        <rect x="22" y="5" width="16" height="35" rx="3" fill="#1f185c" />
-        <rect x="22" y="12" width="16" height="23" rx="3" fill="#00f2fe" />
-
-        <rect x="44" y="20" width="16" height="20" rx="3" fill="#1f185c" />
-        <rect x="44" y="28" width="16" height="12" rx="3" fill="#00f2fe" />
-
-        <rect x="66" y="10" width="16" height="30" rx="3" fill="#1f185c" />
-        <rect x="66" y="18" width="16" height="22" rx="3" fill="#9b5de5" />
-
-        <rect x="88" y="0" width="16" height="40" rx="3" fill="#1f185c" />
-        <rect x="88" y="8" width="16" height="32" rx="3" fill="#9b5de5" />
+      <text x="0" y="10" font-family="'Inter', sans-serif" font-weight="700" font-size="10" fill="#7a7ba3" letter-spacing="0.5">CUSTOM COLORS</text>
+      <g transform="translate(0, 22)">
+        <circle cx="10" cy="10" r="10" fill="#1877f2" />
+        <circle cx="38" cy="10" r="10" fill="#00f2fe" />
+        <circle cx="66" cy="10" r="10" fill="#9b5de5" />
+        <circle cx="94" cy="10" r="10" fill="#25d366" />
+        <circle cx="122" cy="10" r="10" fill="#f97316" />
       </g>
     </g>
   </g>
@@ -218,88 +206,64 @@ export const dashboardThumbnail = `<svg xmlns="http://www.w3.org/2000/svg" viewB
       <rect x="0" y="47" width="304" height="4" rx="2" fill="#151147" />
       <rect x="0" y="56" width="250" height="4" rx="2" fill="#151147" />
 
-      <!-- MAIN PREVIEW: INLINE SHARE BUTTONS (Theme: Rounded Pills with Labels) -->
+      <!-- MAIN PREVIEW: INLINE SHARE BUTTONS (icons) -->
       <g transform="translate(0, 75)">
         <text x="0" y="12" font-family="'Inter', sans-serif" font-weight="700" font-size="9" fill="#7a7ba3">SHARE THIS POST</text>
         <g transform="translate(0, 20)">
           <!-- Facebook Button -->
-          <g>
-            <rect width="68" height="24" rx="12" fill="#1877f2" />
-            <path d="M8 17v-5H6.5v-2H8V8.5c0-1.8 1-2.7 2.6-2.7.8 0 1.5.1 1.5.1v1.7h-.9c-.9 0-1.2.6-1.2 1.2V10h2l-.3 2H10v5H8z" fill="#ffffff" transform="scale(0.7) translate(2, 2)" />
-            <text x="24" y="15" font-family="'Inter', sans-serif" font-weight="700" font-size="9" fill="#ffffff">Share</text>
+          <g transform="translate(0, 0)">
+            <circle cx="14" cy="14" r="14" fill="#1877f2" />
+            <path d="M8 17v-5H6.5v-2H8V8.5c0-1.8 1-2.7 2.6-2.7.8 0 1.5.1 1.5.1v1.7h-.9c-.9 0-1.2.6-1.2 1.2V10h2l-.3 2H10v5H8z" fill="#ffffff" transform="scale(1) translate(4.6, 2.6)" />
           </g>
           <!-- Twitter Button -->
-          <g transform="translate(74, 0)">
-            <rect width="68" height="24" rx="12" fill="#000000" stroke="#25215c" stroke-width="1" />
-            <path d="M12.6 3H15l-5.1 5.9 6 7.9H11.1L7.4 12 3.7 16.8H1.3l5.5-6.3L1 3h5.1l3.3 4.4L12.6 3zm-.8 12.5h1.3L4.8 4.3H3.4l8.4 11.2z" fill="#ffffff" transform="scale(0.6) translate(6, 4)" />
-            <text x="26" y="15" font-family="'Inter', sans-serif" font-weight="700" font-size="9" fill="#ffffff">Post</text>
+          <g transform="translate(36, 0)">
+            <circle cx="14" cy="14" r="14" fill="#000000" stroke="#25215c" stroke-width="1" />
+            <path d="M12.6 3H15l-5.1 5.9 6 7.9H11.1L7.4 12 3.7 16.8H1.3l5.5-6.3L1 3h5.1l3.3 4.4L12.6 3zm-.8 12.5h1.3L4.8 4.3H3.4l8.4 11.2z" fill="#ffffff" transform="scale(0.8) translate(9, 7.6)" />
           </g>
           <!-- WhatsApp Button -->
-          <g transform="translate(148, 0)">
-            <rect width="68" height="24" rx="12" fill="#25d366" />
-            <path d="M12.012 2c-5.506 0-9.989 4.478-9.99 9.984a9.96 9.96 0 001.37 5.054L2 22l5.077-1.33a9.927 9.927 0 004.93 1.314c5.506 0 9.989-4.478 9.99-9.984A9.998 9.998 0 0012.012 2zm5.78 13.916c-.243.684-1.2 1.349-1.657 1.417-.457.068-.9.313-2.946-.5a10.89 10.89 0 01-4.743-4.175c-.538-.727-.86-1.58-.86-2.47a2.82 2.82 0 01.88-2.09c.243-.243.513-.3.685-.3.172 0 .343 0 .493.007.155.007.362-.058.566.444.207.513.722 1.76.786 1.896.064.135.107.294.014.477-.093.183-.14.298-.28.46l-.41.48c-.135.155-.282.324-.118.608a7.712 7.712 0 001.42 1.77 6.4 6.4 0 002.054 1.266c.28.136.444.116.608-.074.164-.19.707-.822.896-1.106.19-.285.38-.238.64-.143.26.096 1.667.785 1.953.928.286.143.477.21.547.33.07.12.07.69-.173 1.374z" fill="#ffffff" transform="scale(0.6) translate(6, 4)" />
-            <text x="24" y="15" font-family="'Inter', sans-serif" font-weight="700" font-size="9" fill="#ffffff">Send</text>
+          <g transform="translate(72, 0)">
+            <circle cx="14" cy="14" r="14" fill="#25d366" />
+            <path d="M12.012 2c-5.506 0-9.989 4.478-9.99 9.984a9.96 9.96 0 001.37 5.054L2 22l5.077-1.33a9.927 9.927 0 004.93 1.314c5.506 0 9.989-4.478 9.99-9.984A9.998 9.998 0 0012.012 2zm5.78 13.916c-.243.684-1.2 1.349-1.657 1.417-.457.068-.9.313-2.946-.5a10.89 10.89 0 01-4.743-4.175c-.538-.727-.86-1.58-.86-2.47a2.82 2.82 0 01.88-2.09c.243-.243.513-.3.685-.3.172 0 .343 0 .493.007.155.007.362-.058.566.444.207.513.722 1.76.786 1.896.064.135.107.294.014.477-.093.183-.14.298-.28.46l-.41.48c-.135.155-.282.324-.118.608a7.712 7.712 0 001.42 1.77 6.4 6.4 0 002.054 1.266c.28.136.444.116.608-.074.164-.19.707-.822.896-1.106.19-.285.38-.238.64-.143.26.096 1.667.785 1.953.928.286.143.477.21.547.33.07.12.07.69-.173 1.374z" fill="#ffffff" transform="scale(0.8) translate(5.5, 5.5)" />
+          </g>
+          <!-- Copy Link Button -->
+          <g transform="translate(108, 0)">
+            <circle cx="14" cy="14" r="14" fill="#9b5de5" />
+            <path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z" fill="#ffffff" transform="scale(0.8) translate(5.5, 5.5)" />
           </g>
         </g>
       </g>
 
-      <!-- FLOATING SIDEBAR SHARE BAR (Mockup on the left margin of page) -->
-      <g transform="translate(-10, 30)">
-        <rect x="-3" y="15" width="16" height="90" rx="4" fill="#13103d" stroke="#25215c" stroke-width="1" />
-        <circle cx="5" cy="27" r="5" fill="#1877f2" />
-        <path d="M4.5 9v-2.5h-.7v-1h.7V4.5c0-.9.5-1.3 1.3-1.3.4 0 .7 0 .7 0v.8h-.4c-.4 0-.6.3-.6.6V5.5h1l-.1 1h-.9V9h-.7z" fill="#ffffff" transform="scale(0.5) translate(3.5, 30)" />
-        
-        <circle cx="5" cy="43" r="5" fill="#1da1f2" />
-        <circle cx="5" cy="59" r="5" fill="#bd081c" />
-        <circle cx="5" cy="75" r="5" fill="#25d366" />
-        <circle cx="5" cy="91" r="5" fill="#0077b5" />
-      </g>
-
       <!-- SECONDARY PREVIEW: GRID OF STYLE PRESETS (Like FAQ themes layout) -->
       <g transform="translate(0, 150)">
-        <text x="0" y="0" font-family="'Inter', sans-serif" font-weight="700" font-size="9" fill="#7a7ba3">PRESET TEMPLATES</text>
+        <text x="0" y="0" font-family="'Inter', sans-serif" font-weight="700" font-size="9" fill="#7a7ba3">PRESET THEMES</text>
 
         <g transform="translate(0, 10)">
           <!-- Card Theme 1 -->
-          <g>
-            <rect width="45" height="30" rx="4" fill="#1877f2" />
-            <rect x="5" y="20" width="35" height="4" rx="1" fill="#ffffff" fill-opacity="0.3" />
-            <circle cx="22.5" cy="11" r="5" fill="#ffffff" fill-opacity="0.2" />
+          <g transform="translate(0, 0)">
+            <rect width="70" height="30" rx="4" fill="#1877f2" />
+            <rect x="8" y="20" width="54" height="4" rx="1" fill="#ffffff" fill-opacity="0.3" />
+            <circle cx="35" cy="11" r="5" fill="#ffffff" fill-opacity="0.2" />
           </g>
 
           <!-- Card Theme 2 -->
-          <g transform="translate(50, 0)">
-            <rect width="45" height="30" rx="4" fill="#00f2fe" />
-            <rect x="5" y="20" width="35" height="4" rx="1" fill="#070520" fill-opacity="0.2" />
-            <circle cx="22.5" cy="11" r="5" fill="#070520" fill-opacity="0.15" />
+          <g transform="translate(78, 0)">
+            <rect width="70" height="30" rx="4" fill="#00f2fe" />
+            <rect x="8" y="20" width="54" height="4" rx="1" fill="#070520" fill-opacity="0.3" />
+            <circle cx="35" cy="11" r="5" fill="#070520" fill-opacity="0.2" />
           </g>
 
           <!-- Card Theme 3 -->
-          <g transform="translate(100, 0)">
-            <rect width="45" height="30" rx="4" fill="#9b5de5" />
-            <rect x="5" y="20" width="35" height="4" rx="1" fill="#ffffff" fill-opacity="0.3" />
-            <circle cx="22.5" cy="11" r="5" fill="#ffffff" fill-opacity="0.2" />
+          <g transform="translate(156, 0)">
+            <rect width="70" height="30" rx="4" fill="#9b5de5" />
+            <rect x="8" y="20" width="54" height="4" rx="1" fill="#ffffff" fill-opacity="0.3" />
+            <circle cx="35" cy="11" r="5" fill="#ffffff" fill-opacity="0.2" />
           </g>
 
           <!-- Card Theme 4 -->
-          <g transform="translate(150, 0)">
-            <rect width="45" height="30" rx="4" fill="#25d366" />
-            <rect x="5" y="20" width="35" height="4" rx="1" fill="#ffffff" fill-opacity="0.3" />
-            <circle cx="22.5" cy="11" r="5" fill="#ffffff" fill-opacity="0.2" />
-          </g>
-
-          <!-- Card Theme 5 -->
-          <g transform="translate(200, 0)">
-            <rect width="45" height="30" rx="4" fill="#f97316" />
-            <rect x="5" y="20" width="35" height="4" rx="1" fill="#ffffff" fill-opacity="0.3" />
-            <circle cx="22.5" cy="11" r="5" fill="#ffffff" fill-opacity="0.2" />
-          </g>
-
-          <!-- Card Theme 6 -->
-          <g transform="translate(250, 0)">
-            <rect width="45" height="30" rx="4" fill="#0a66c2" />
-            <rect x="5" y="20" width="35" height="4" rx="1" fill="#ffffff" fill-opacity="0.3" />
-            <circle cx="22.5" cy="11" r="5" fill="#ffffff" fill-opacity="0.2" />
+          <g transform="translate(234, 0)">
+            <rect width="70" height="30" rx="4" fill="#25d366" />
+            <rect x="8" y="20" width="54" height="4" rx="1" fill="#ffffff" fill-opacity="0.3" />
+            <circle cx="35" cy="11" r="5" fill="#ffffff" fill-opacity="0.2" />
           </g>
         </g>
       </g>
@@ -311,8 +275,8 @@ export const dashboardThumbnail = `<svg xmlns="http://www.w3.org/2000/svg" viewB
           <rect width="145" height="50" rx="6" fill="#13103d" stroke="#25215c" stroke-width="1" />
           <!-- Star Icon -->
           <path d="M12 .587l3.668 7.431 8.2 1.192-5.934 5.787 1.4 8.168L12 18.896l-7.334 3.857 1.4-8.168L.132 9.21l8.2-1.192L12 .587z" fill="#00f2fe" transform="scale(0.5) translate(14, 18)" />
-          <text x="24" y="20" font-family="'Inter', sans-serif" font-weight="700" font-size="10" fill="#ffffff">Hover Transitions</text>
-          <text x="24" y="34" font-family="'Inter', sans-serif" font-size="8" fill="#7a7ba3">Spring &amp; Zoom Effects</text>
+          <text x="24" y="20" font-family="'Inter', sans-serif" font-weight="700" font-size="10" fill="#ffffff">Row or Column</text>
+          <text x="24" y="34" font-family="'Inter', sans-serif" font-size="8" fill="#7a7ba3">Flexible layout</text>
         </g>
 
         <!-- Right Feature Box -->
@@ -320,8 +284,8 @@ export const dashboardThumbnail = `<svg xmlns="http://www.w3.org/2000/svg" viewB
           <rect width="149" height="50" rx="6" fill="#13103d" stroke="#25215c" stroke-width="1" />
           <!-- Settings Gear Icon -->
           <path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58z" fill="#9b5de5" transform="scale(0.5) translate(14, 18)" />
-          <text x="24" y="20" font-family="'Inter', sans-serif" font-weight="700" font-size="10" fill="#ffffff">Share Counts</text>
-          <text x="24" y="34" font-family="'Inter', sans-serif" font-size="8" fill="#7a7ba3">Real-time counts api</text>
+          <text x="24" y="20" font-family="'Inter', sans-serif" font-weight="700" font-size="10" fill="#ffffff">Custom Style</text>
+          <text x="24" y="34" font-family="'Inter', sans-serif" font-size="8" fill="#7a7ba3">Colors, borders &amp; shadow</text>
         </g>
       </g>
 
@@ -345,7 +309,7 @@ export const dashboardThumbnail = `<svg xmlns="http://www.w3.org/2000/svg" viewB
         <g transform="translate(200, 0)">
           <rect width="8" height="8" rx="1.5" fill="#00f2fe" />
           <path d="M2.5 4 L4 5.5 L6.5 2.5" stroke="#070520" stroke-width="1.2" fill="none" />
-          <text x="14" y="8" font-family="'Inter', sans-serif" font-size="8" font-weight="700" fill="#9da0c2">Floating Sidebar</text>
+          <text x="14" y="8" font-family="'Inter', sans-serif" font-size="8" font-weight="700" fill="#9da0c2">Copy Link</text>
         </g>
       </g>
 

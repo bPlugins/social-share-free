@@ -16,11 +16,13 @@ const Style = ({ attributes, id }) => {
 	const safeShadow = sanitizeShadow(shadow);
 	const safeSocials = Array.isArray(socials) ? socials : [];
 
-	const mainSl = `#${id}`;
+	// On the front end the id is read from the page, where a contributor can write any id in HTML.
+	// Escaped, it can only select an element, never add CSS rules.
+	const mainSl = `#${CSS.escape(id)}`;
 	const UlSl = `${mainSl} ul.bssbSocialShare`;
 	const IconSl = `${mainSl} ul.bssbSocialShare li i:hover`;
-	const liSl = `${mainSl} ul.bssbSocialShare li.icon`;
-	const hoverliSl = `${mainSl} ul.bssbSocialShare li.icon:hover`;
+	const liSl = `${mainSl} ul.bssbSocialShare li.bssb-icon`;
+	const hoverliSl = `${mainSl} ul.bssbSocialShare li.bssb-icon:hover`;
 	const labelSl = `${mainSl} ul.bssbSocialShare li p`;
 	const IconHoverSl = `${mainSl} ul.bssbSocialShare li:hover`;
 

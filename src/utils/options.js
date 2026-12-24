@@ -32,37 +32,42 @@ export const socialNetworks = [
 	{ label: __('Copy Link', 'b-social-share'), value: 'copy' },
 	{ label: __('Tumblr', 'b-social-share'), value: 'tumblr' },
 	{ label: __('Reddit', 'b-social-share'), value: 'reddit' },
-	{ label: __('Digg', 'b-social-share'), value: 'digg' },
 	{ label: __('LiveJournal', 'b-social-share'), value: 'livejournal' },
 	{ label: __('Evernote', 'b-social-share'), value: 'evernote' },
 	{ label: __('Flipboard', 'b-social-share'), value: 'flipboard' },
 	{ label: __('Mix', 'b-social-share'), value: 'mix' },
-	{ label: __('Pocket', 'b-social-share'), value: 'pocket' },
 	{ label: __('Buffer', 'b-social-share'), value: 'buffer' },
 	{ label: __('Instapaper', 'b-social-share'), value: 'instapaper' },
 
 	{ label: __('Meneame', 'b-social-share'), value: 'meneame' },
 
-	{ label: __('Baidu', 'b-social-share'), value: 'baidu' },
 	{ label: __('Weibo', 'b-social-share'), value: 'weibo' },
 	{ label: __('Xing', 'b-social-share'), value: 'xing' },
-	{ label: __('RenRen', 'b-social-share'), value: 'renren' },
 
 	{ label: __('Vkontakte (VK)', 'b-social-share'), value: 'vkontakte' },
 	{ label: __('Odnoklassniki', 'b-social-share'), value: 'odnoklassniki' },
 	{ label: __('My World@Mail.Ru', 'b-social-share'), value: 'moimir' },
-	{ label: __('Surfingbird', 'b-social-share'), value: 'surfingbird' },
 	{ label: __('LiveInternet', 'b-social-share'), value: 'liveinternet' },
 ];
 
 export const mobileNetworks = [
 	{ label: __('SMS', 'b-social-share'), value: 'sms' },
-	{ label: __('Skype', 'b-social-share'), value: 'skype' },
 	{ label: __('Telegram', 'b-social-share'), value: 'telegram' },
 	{ label: __('Viber', 'b-social-share'), value: 'viber' },
 	{ label: __('WhatsApp', 'b-social-share'), value: 'whatsapp' },
 	{ label: __('WeChat', 'b-social-share'), value: 'wechat' },
 	{ label: __('LINE', 'b-social-share'), value: 'line' },
+];
+
+// Networks whose share page has closed. They are not offered for new icons; the editor shows
+// this label only when a saved icon still uses one, so the Network field matches the icon.
+export const closedNetworks = [
+	{ label: __('Digg (closed)', 'b-social-share'), value: 'digg' },
+	{ label: __('Pocket (closed)', 'b-social-share'), value: 'pocket' },
+	{ label: __('Baidu (closed)', 'b-social-share'), value: 'baidu' },
+	{ label: __('RenRen (closed)', 'b-social-share'), value: 'renren' },
+	{ label: __('Skype (closed)', 'b-social-share'), value: 'skype' },
+	{ label: __('Surfingbird (closed)', 'b-social-share'), value: 'surfingbird' },
 ];
 
 export const iconClassList = [
@@ -162,28 +167,28 @@ export const isUpIconList = [
 
 export const toolTipPresets = [
 	{
-		label: "Default",
+		label: __('Default', 'b-social-share'),
 		value: "default",
 		img: socialShare1,
 		height: "auto",
 		width: "160px"
 	},
 	{
-		label: "Theme One",
+		label: __('Theme One', 'b-social-share'),
 		value: "theme1",
 		img: socialShare6,
 		height: "auto",
 		width: "160px"
 	},
 	{
-		label: "Theme Two",
+		label: __('Theme Two', 'b-social-share'),
 		value: "theme2",
 		img: socialShare2,
 		height: "auto",
 		width: "160px"
 	},
 	{
-		label: "Theme Three",
+		label: __('Theme Three', 'b-social-share'),
 		value: "theme3",
 		img: socialShare3,
 		height: "auto",

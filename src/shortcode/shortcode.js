@@ -5,7 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 	shortcodeContainers.forEach(container => {
 		const input = container.querySelector('input');
-		const tooltip = container.querySelector('.tooltip');
+		const tooltip = container.querySelector('.bssb-tooltip');
 
 		if (input && tooltip) {
 			input.addEventListener('click', () => {
