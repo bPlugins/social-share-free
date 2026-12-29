@@ -22,8 +22,7 @@
   "textdomain": "b-social-share",
   "attributes": {
     "align": {
-      "type": "string",
-      "default": ""
+      "type": "string"
     },
     "socials": {
       "type": "array",

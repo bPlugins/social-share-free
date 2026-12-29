@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-24T06:49:35+00:00\n"
+"POT-Creation-Date: 2026-12-29T10:54:42+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: b-social-share\n"
@@ -39,22 +39,26 @@ msgstr ""
 msgid "https://bplugins.com"
 msgstr ""
 
-#: build/render.php:74
+#: build/render.php:91
 msgid "Share this page"
 msgstr ""
 
-#: build/render.php:107
+#: build/render.php:127
 msgid "Copy link for WeChat"
 msgstr ""
 
 #. translators: %s: Social network name, for example Facebook.
-#: build/render.php:110
+#: build/render.php:130
 #, php-format
 msgid "Share on %s"
 msgstr ""
 
-#: build/render.php:112
+#: build/render.php:132
 msgid "Copy link"
+msgstr ""
+
+#: inc/class-bss-rest-layouts-controller.php:28
+msgid "Sorry, you are not allowed to view these layouts."
 msgstr ""
 
 #: inc/class_bssAdmin.php:19
@@ -71,7 +75,8 @@ msgid "Loading Dashboard..."
 msgstr ""
 
 #: inc/class_bssAdmin.php:48
-#: build/admin-dashboard.js:19
+#: build/admin-dashboard.js:248
+#: build/admin-dashboard.js:250
 msgid "Shortcode"
 msgstr ""
 
@@ -80,213 +85,85 @@ msgid "Date"
 msgstr ""
 
 #: inc/class_bssAdmin.php:61
-#: build/shortcode.js:1
+#: build/shortcode.js:2
 msgid "Copy to Clipboard"
 msgstr ""
 
-#: inc/class_bssPlugin.php:18
-#: inc/class_bssPlugin.php:21
+#: inc/class_bssPlugin.php:20
 #: inc/class_bssPlugin.php:23
+#: inc/class_bssPlugin.php:25
 msgid "B Social Share"
 msgstr ""
 
-#: inc/class_bssPlugin.php:19
+#: inc/class_bssPlugin.php:21
 msgid "This is a Social Share and SEO-friendly card"
 msgstr ""
 
-#: inc/class_bssPlugin.php:22
-#: build/admin-dashboard.js:19
+#: inc/class_bssPlugin.php:24
+#: build/admin-dashboard.js:248
 msgid "Social Share"
 msgstr ""
 
-#: inc/class_bssPlugin.php:24
+#: inc/class_bssPlugin.php:26
 msgid "All Social Shares"
 msgstr ""
 
-#: inc/class_bssPlugin.php:25
+#: inc/class_bssPlugin.php:27
 msgid "Add New"
 msgstr ""
 
-#: inc/class_bssPlugin.php:26
+#: inc/class_bssPlugin.php:28
 msgid "Add New Social Share"
 msgstr ""
 
-#: inc/class_bssPlugin.php:27
+#: inc/class_bssPlugin.php:29
 msgid "Edit Social Share"
 msgstr ""
 
-#: inc/class_bssPlugin.php:28
+#: inc/class_bssPlugin.php:30
 msgid "New Social Share"
 msgstr ""
 
-#: inc/class_bssPlugin.php:29
+#: inc/class_bssPlugin.php:31
 msgid "View Social Share"
 msgstr ""
 
-#: inc/class_bssPlugin.php:30
+#: inc/class_bssPlugin.php:32
 msgid "View Social Shares"
 msgstr ""
 
-#: inc/class_bssPlugin.php:31
+#: inc/class_bssPlugin.php:33
 msgid "Search Social Share"
 msgstr ""
 
-#: inc/class_bssPlugin.php:32
+#: inc/class_bssPlugin.php:34
 msgid "Sorry, we couldn't find the ShortCode you are looking for."
 msgstr ""
 
-#: inc/class_bssPlugin.php:33
+#: inc/class_bssPlugin.php:35
 msgid "Parent Social Share"
 msgstr ""
 
-#: inc/class_bssPlugin.php:34
+#: inc/class_bssPlugin.php:36
 msgid "Parent Social Share:"
 msgstr ""
 
-#: inc/class_bssPlugin.php:35
+#: inc/class_bssPlugin.php:37
 msgid "Update Social Share"
 msgstr ""
 
-#: inc/class_bssPlugin.php:96
+#: inc/class_bssPlugin.php:98
 msgid "Please provide a valid numeric ID."
 msgstr ""
 
 #. translators: %d: Social Share post ID.
-#: inc/class_bssPlugin.php:120
+#: inc/class_bssPlugin.php:122
 #, php-format
 msgid "Error: Social Share block with ID %d not found."
 msgstr ""
 
-#: build/admin-dashboard.js:1
-msgid "Plugin active"
-msgstr ""
-
-#. translators: %s: Plugin name.
-#: build/admin-dashboard.js:2
-#, js-format
-msgid "Welcome to %s"
-msgstr ""
-
-#. translators: %s: Current user's first name.
-#: build/admin-dashboard.js:3
-#, js-format
-msgid "Hi <strong>%s</strong>,"
-msgstr ""
-
-#: build/admin-dashboard.js:3
-msgid "Watch the quick start video (opens in a new tab)"
-msgstr ""
-
-#: build/admin-dashboard.js:3
-msgid "Watch quick start · 2 min"
-msgstr ""
-
-#: build/admin-dashboard.js:3
-#: build/index.js:1
-msgid "Read Documentation"
-msgstr ""
-
-#: build/admin-dashboard.js:3
-msgid "View Demos"
-msgstr ""
-
-#: build/admin-dashboard.js:3
-msgid "Free Plan"
-msgstr ""
-
-#: build/admin-dashboard.js:3
-msgid "Upgrade to Pro"
-msgstr ""
-
-#: build/admin-dashboard.js:3
-msgid "Getting Started"
-msgstr ""
-
-#: build/admin-dashboard.js:3
-msgid "Pick how you'd like to start with the plugin - the steps below adapt to your workflow."
-msgstr ""
-
-#. translators: %s: Getting started tab label.
-#: build/admin-dashboard.js:4
-#, js-format
-msgid "Read the %s Documentation"
-msgstr ""
-
-#: build/admin-dashboard.js:4
-msgid "Read the Full Documentation"
-msgstr ""
-
-#: build/admin-dashboard.js:4
-msgid "Browse guides, settings reference, and examples for every feature."
-msgstr ""
-
-#: build/admin-dashboard.js:4
-msgid "Read Documentation →"
-msgstr ""
-
-#: build/admin-dashboard.js:4
-msgid "Watch Tutorial (opens in a new tab)"
-msgstr ""
-
-#: build/admin-dashboard.js:4
-msgid "Watch Tutorial"
-msgstr ""
-
-#: build/admin-dashboard.js:4
-msgid "Release Notes(Changelog)..."
-msgstr ""
-
-#: build/admin-dashboard.js:4
-msgid "Need any Assistance?"
-msgstr ""
-
-#: build/admin-dashboard.js:4
-msgid "Our Expert Support Team is always ready to help you out promptly."
-msgstr ""
-
-#: build/admin-dashboard.js:4
-#: build/index.js:1
-msgid "Contact Support"
-msgstr ""
-
-#: build/admin-dashboard.js:4
-msgid "Join Our Community"
-msgstr ""
-
-#: build/admin-dashboard.js:4
-msgid "Get tutorials, plugin updates, feature announcements, and support from other WordPress users."
-msgstr ""
-
-#: build/admin-dashboard.js:4
-msgid "Join Now →"
-msgstr ""
-
-#: build/admin-dashboard.js:4
-msgid "Request a Feature"
-msgstr ""
-
-#: build/admin-dashboard.js:4
-msgid "Have an idea that would make this plugin even better? Let us know, we love hearing from you."
-msgstr ""
-
-#: build/admin-dashboard.js:4
-msgid "Submit Request →"
-msgstr ""
-
-#: build/admin-dashboard.js:4
-msgid "Loving This Plugin? ⭐"
-msgstr ""
-
-#: build/admin-dashboard.js:4
-msgid "We're a small team pouring our heart into this plugin, your honest review keeps us going and helps others discover it. It only takes 30 seconds."
-msgstr ""
-
-#: build/admin-dashboard.js:4
-msgid "Leave a Review"
-msgstr ""
-
 #. translators: 1: Number of demos, 2: Demo category name. <search /> is replaced with the search term.
-#: build/admin-dashboard.js:5
+#: build/admin-dashboard.js:129
 #, js-format
 msgid "<strong>%1$d</strong> demo in %2$s matching \"<search />\""
 msgid_plural "<strong>%1$d</strong> demos in %2$s matching \"<search />\""
@@ -294,7 +171,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: Number of demos, 2: Demo category name.
-#: build/admin-dashboard.js:6
+#: build/admin-dashboard.js:130
 #, js-format
 msgid "<strong>%1$d</strong> demo in %2$s"
 msgid_plural "<strong>%1$d</strong> demos in %2$s"
@@ -302,7 +179,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: Number of demos. <search /> is replaced with the search term.
-#: build/admin-dashboard.js:7
+#: build/admin-dashboard.js:131
 #, js-format
 msgid "<strong>%d</strong> demo matching \"<search />\""
 msgid_plural "<strong>%d</strong> demos matching \"<search />\""
@@ -310,446 +187,446 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: Number of demos.
-#: build/admin-dashboard.js:8
+#: build/admin-dashboard.js:132
 #, js-format
 msgid "<strong>%d</strong> demo"
 msgid_plural "<strong>%d</strong> demos"
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/admin-dashboard.js:8
+#: build/admin-dashboard.js:132
 msgid "Live Demos"
 msgstr ""
 
 #. translators: %s: Plugin name.
-#: build/admin-dashboard.js:9
+#: build/admin-dashboard.js:133
 #, js-format
 msgid "See the %s in action"
 msgstr ""
 
-#: build/admin-dashboard.js:9
+#: build/admin-dashboard.js:133
 msgid "Browse ready-made demos - click any card to open the live demo in a new tab."
 msgstr ""
 
-#: build/admin-dashboard.js:9
+#: build/admin-dashboard.js:133
 msgid "Search demos…"
 msgstr ""
 
-#: build/admin-dashboard.js:9
-#: build/admin-dashboard.js:17
+#: build/admin-dashboard.js:134
+#: build/admin-dashboard.js:210
 msgid "Clear search"
 msgstr ""
 
-#: build/admin-dashboard.js:9
+#: build/admin-dashboard.js:134
 msgid "All"
 msgstr ""
 
-#: build/admin-dashboard.js:9
+#: build/admin-dashboard.js:135
 msgid "No demos found"
 msgstr ""
 
-#: build/admin-dashboard.js:9
+#: build/admin-dashboard.js:135
 msgid "Try a different search or category."
 msgstr ""
 
-#: build/admin-dashboard.js:9
+#: build/admin-dashboard.js:136
 msgid "Open demo"
 msgstr ""
 
-#: build/admin-dashboard.js:9
-#: build/admin-dashboard.js:13
+#: build/admin-dashboard.js:142
+#: build/admin-dashboard.js:162
 msgid "Monthly"
 msgstr ""
 
-#: build/admin-dashboard.js:9
-#: build/admin-dashboard.js:13
+#: build/admin-dashboard.js:143
+#: build/admin-dashboard.js:163
 msgid "Yearly"
 msgstr ""
 
-#: build/admin-dashboard.js:9
-#: build/admin-dashboard.js:13
+#: build/admin-dashboard.js:143
+#: build/admin-dashboard.js:163
 msgid "Lifetime"
 msgstr ""
 
 #. translators: %d: Annual savings percentage.
-#: build/admin-dashboard.js:10
-#: build/admin-dashboard.js:15
+#: build/admin-dashboard.js:146
+#: build/admin-dashboard.js:171
 #, js-format
 msgid "Save %d%%"
 msgstr ""
 
-#: build/admin-dashboard.js:10
-#: build/admin-dashboard.js:19
+#: build/admin-dashboard.js:146
+#: build/admin-dashboard.js:218
 msgid "Pricing"
 msgstr ""
 
-#: build/admin-dashboard.js:10
+#: build/admin-dashboard.js:146
 msgid "Pick the plan that fits your project"
 msgstr ""
 
-#: build/admin-dashboard.js:10
+#: build/admin-dashboard.js:146
 msgid "Same powerful features on every plan — just choose how many sites you need. Upgrade or downgrade any time."
 msgstr ""
 
-#: build/admin-dashboard.js:10
+#: build/admin-dashboard.js:147
 msgid "Same on every plan"
 msgstr ""
 
-#: build/admin-dashboard.js:10
+#: build/admin-dashboard.js:147
 msgid "Everything you get, on every license"
 msgstr ""
 
-#: build/admin-dashboard.js:10
+#: build/admin-dashboard.js:147
 msgid "Every feature is available on every license tier. The only difference is how many sites you can activate the plugin on."
 msgstr ""
 
-#: build/admin-dashboard.js:10
+#: build/admin-dashboard.js:147
 msgid "14 days money back"
 msgstr ""
 
-#: build/admin-dashboard.js:10
+#: build/admin-dashboard.js:147
 msgid "Risk-free purchase"
 msgstr ""
 
-#: build/admin-dashboard.js:10
+#: build/admin-dashboard.js:148
 msgid "Lifetime updates"
 msgstr ""
 
-#: build/admin-dashboard.js:10
+#: build/admin-dashboard.js:148
 msgid "Plugins updates"
 msgstr ""
 
-#: build/admin-dashboard.js:10
+#: build/admin-dashboard.js:148
 msgid "On every plan"
 msgstr ""
 
-#: build/admin-dashboard.js:10
+#: build/admin-dashboard.js:148
 msgid "Priority support"
 msgstr ""
 
-#: build/admin-dashboard.js:10
+#: build/admin-dashboard.js:148
 msgid "Get help when you need it"
 msgstr ""
 
-#: build/admin-dashboard.js:10
+#: build/admin-dashboard.js:148
 msgid "Secure checkout"
 msgstr ""
 
-#: build/admin-dashboard.js:10
+#: build/admin-dashboard.js:148
 msgid "Powered by Freemius"
 msgstr ""
 
-#: build/admin-dashboard.js:10
+#: build/admin-dashboard.js:148
 msgid "Can I upgrade my plan later?"
 msgstr ""
 
-#: build/admin-dashboard.js:10
+#: build/admin-dashboard.js:149
 msgid "Yes - you can upgrade any time from your account. We prorate the difference automatically."
 msgstr ""
 
-#: build/admin-dashboard.js:10
+#: build/admin-dashboard.js:149
 msgid "Will I receive updates if I purchase a lifetime license?"
 msgstr ""
 
-#: build/admin-dashboard.js:10
+#: build/admin-dashboard.js:149
 msgid "Yes, a lifetime license holds lifetime updates and never expires, ensuring you always have access to the latest features and bug fixes without recurring fees."
 msgstr ""
 
-#: build/admin-dashboard.js:10
+#: build/admin-dashboard.js:149
 msgid "What happens after my license expires?"
 msgstr ""
 
-#: build/admin-dashboard.js:10
+#: build/admin-dashboard.js:150
 msgid "The plugin keeps working forever. You only lose access to premium features, updates and premium support unless you renew."
 msgstr ""
 
-#: build/admin-dashboard.js:10
+#: build/admin-dashboard.js:150
 msgid "Do you offer refunds?"
 msgstr ""
 
-#: build/admin-dashboard.js:10
+#: build/admin-dashboard.js:150
 msgid "Absolutely. Every plan is backed by a 14 days no-questions-asked money-back guarantee."
 msgstr ""
 
-#: build/admin-dashboard.js:10
+#: build/admin-dashboard.js:152
 msgid "/mo"
 msgstr ""
 
-#: build/admin-dashboard.js:10
+#: build/admin-dashboard.js:152
 msgid "/yr"
 msgstr ""
 
-#: build/admin-dashboard.js:10
+#: build/admin-dashboard.js:152
 msgid "Single Site"
 msgstr ""
 
 #. translators: %d: Number of sites.
-#: build/admin-dashboard.js:11
+#: build/admin-dashboard.js:154
 #, js-format
 msgid "%d Site"
 msgid_plural "%d Sites"
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/admin-dashboard.js:11
+#: build/admin-dashboard.js:154
 msgid "Unlimited Sites"
 msgstr ""
 
-#: build/admin-dashboard.js:11
+#: build/admin-dashboard.js:154
 msgid "For solo creators"
 msgstr ""
 
-#: build/admin-dashboard.js:11
+#: build/admin-dashboard.js:154
 msgid "For freelancers"
 msgstr ""
 
-#: build/admin-dashboard.js:11
+#: build/admin-dashboard.js:154
 msgid "For agencies & enterprise"
 msgstr ""
 
-#: build/admin-dashboard.js:11
+#: build/admin-dashboard.js:154
 msgid "Most Popular"
 msgstr ""
 
 #. translators: %s: Price per site.
-#: build/admin-dashboard.js:12
+#: build/admin-dashboard.js:157
 #, js-format
 msgid "≈ $%s per site"
 msgstr ""
 
-#: build/admin-dashboard.js:12
+#: build/admin-dashboard.js:157
 msgid "Use on every site you build."
 msgstr ""
 
 #. translators: %s: Monthly equivalent price.
-#: build/admin-dashboard.js:13
+#: build/admin-dashboard.js:158
 #, js-format
 msgid "Billed yearly · $%s/mo"
 msgstr ""
 
-#: build/admin-dashboard.js:13
+#: build/admin-dashboard.js:158
 msgid "One-time payment, pay once forever."
 msgstr ""
 
-#: build/admin-dashboard.js:13
+#: build/admin-dashboard.js:158
 msgid "Billed monthly, cancel anytime."
 msgstr ""
 
-#: build/admin-dashboard.js:13
+#: build/admin-dashboard.js:159
 msgid "No plans available right now."
 msgstr ""
 
-#: build/admin-dashboard.js:13
+#: build/admin-dashboard.js:161
 msgid "Frequently asked questions"
 msgstr ""
 
-#: build/admin-dashboard.js:13
+#: build/admin-dashboard.js:162
 msgid "/mo · billed monthly"
 msgstr ""
 
-#: build/admin-dashboard.js:13
+#: build/admin-dashboard.js:163
 msgid "/yr · billed yearly"
 msgstr ""
 
-#: build/admin-dashboard.js:13
+#: build/admin-dashboard.js:163
 msgid "one-time"
 msgstr ""
 
-#: build/admin-dashboard.js:13
+#: build/admin-dashboard.js:165
 msgid "Compare"
 msgstr ""
 
-#: build/admin-dashboard.js:13
+#: build/admin-dashboard.js:165
 msgid "Free vs Pro at a glance"
 msgstr ""
 
-#: build/admin-dashboard.js:13
+#: build/admin-dashboard.js:166
 msgid "Want the Pro features?"
 msgstr ""
 
-#: build/admin-dashboard.js:13
+#: build/admin-dashboard.js:166
 msgid "Upgrade to Pro and get every feature, future updates, and priority support — backed by a 14 days money-back guarantee."
 msgstr ""
 
-#: build/admin-dashboard.js:13
+#: build/admin-dashboard.js:166
 msgid "Get Pro now →"
 msgstr ""
 
-#: build/admin-dashboard.js:13
+#: build/admin-dashboard.js:167
 msgid "See what Pro adds to the free plugin."
 msgstr ""
 
 #. translators: %d: Number of Pro-only features.
-#: build/admin-dashboard.js:14
+#: build/admin-dashboard.js:169
 #, js-format
 msgid "<strong>%d</strong> feature is exclusive to Pro."
 msgid_plural "<strong>%d</strong> features are exclusive to Pro."
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/admin-dashboard.js:15
+#: build/admin-dashboard.js:171
 msgid "Free forever — all the essentials to get started."
 msgstr ""
 
-#: build/admin-dashboard.js:15
+#: build/admin-dashboard.js:171
 msgid "Everything in Free, plus advanced features and priority support."
 msgstr ""
 
-#: build/admin-dashboard.js:15
+#: build/admin-dashboard.js:173
 msgid "forever"
 msgstr ""
 
-#: build/admin-dashboard.js:15
+#: build/admin-dashboard.js:173
 msgid "You Already Have It"
 msgstr ""
 
-#: build/admin-dashboard.js:15
+#: build/admin-dashboard.js:173
 msgid "Get Pro →"
 msgstr ""
 
-#: build/admin-dashboard.js:15
+#: build/admin-dashboard.js:173
 msgid "Feature breakdown"
 msgstr ""
 
-#: build/admin-dashboard.js:15
+#: build/admin-dashboard.js:174
 msgid "Filter features…"
 msgstr ""
 
-#: build/admin-dashboard.js:15
+#: build/admin-dashboard.js:174
 msgid "Clear filter"
 msgstr ""
 
-#: build/admin-dashboard.js:15
+#: build/admin-dashboard.js:175
 msgid "Feature"
 msgstr ""
 
-#: build/admin-dashboard.js:15
+#: build/admin-dashboard.js:175
 msgid "Free"
 msgstr ""
 
-#: build/admin-dashboard.js:15
+#: build/admin-dashboard.js:175
 msgid "Pro"
 msgstr ""
 
-#: build/admin-dashboard.js:15
+#: build/admin-dashboard.js:175
 msgid "No features match your search."
 msgstr ""
 
-#: build/admin-dashboard.js:15
+#: build/admin-dashboard.js:176
 msgid "Pro only"
 msgstr ""
 
-#: build/admin-dashboard.js:15
+#: build/admin-dashboard.js:177
 msgid "Included"
 msgstr ""
 
-#: build/admin-dashboard.js:15
+#: build/admin-dashboard.js:177
 msgid "Not included"
 msgstr ""
 
-#: build/admin-dashboard.js:15
+#: build/admin-dashboard.js:178
 msgid "WooCommerce 3D product viewer and 3D model viewer with free AR. Rotate, zoom, place in room. GLB, glTF, OBJ, STL. Block, Elementor, shortcode."
 msgstr ""
 
-#: build/admin-dashboard.js:15
+#: build/admin-dashboard.js:180
 msgid "Responsive HTML5 video player for WordPress. Embed MP4, WebM, OGG, YouTube & Vimeo with shortcodes or blocks – customizable, fast, SEO-friendly."
 msgstr ""
 
-#: build/admin-dashboard.js:15
+#: build/admin-dashboard.js:182
 msgid "Embed PDF files in WordPress with a responsive PDF viewer, flipbook, shortcode and Gutenberg block, plus print, download and view analytics."
 msgstr ""
 
-#: build/admin-dashboard.js:15
+#: build/admin-dashboard.js:184
 msgid "Advanced Post Block lets you add dynamic post grids, lists, sliders, and tickers. Filter content by category, tag, author, or custom post type."
 msgstr ""
 
-#: build/admin-dashboard.js:15
+#: build/admin-dashboard.js:186
 msgid "Maximize your WordPress site's potential with our versatile HTML5 Audio Player plugin. Seamlessly play .mp3, .wav, .ogg, and more audio files."
 msgstr ""
 
-#: build/admin-dashboard.js:15
+#: build/admin-dashboard.js:188
 msgid "Advance Custom HTML lets you write and display HTML, CSS, PHP, and other code snippets on WordPress with live preview and syntax highlighting."
 msgstr ""
 
-#: build/admin-dashboard.js:15
+#: build/admin-dashboard.js:190
 msgid "Embed PDF, Word, Excel & PowerPoint in WordPress. PDF viewer, 3D flipbook and document library with Gutenberg block & Elementor widget."
 msgstr ""
 
-#: build/admin-dashboard.js:15
+#: build/admin-dashboard.js:192
 msgid "Create responsive image and content carousels in Gutenberg. Captions, autoplay, effects, navigation – build elegant sliders with no code."
 msgstr ""
 
-#: build/admin-dashboard.js:15
+#: build/admin-dashboard.js:194
 msgid "Responsive sliders from images, posts, WooCommerce, videos, feeds or blocks — 50+ templates and AI styling. Block editor & shortcode."
 msgstr ""
 
-#: build/admin-dashboard.js:15
+#: build/admin-dashboard.js:196
 msgid "Lottie Player lets you embed any type of LottieFiles animations into WordPress Gutenberg blocks. Enhances your website with dynamic motion graphics."
 msgstr ""
 
-#: build/admin-dashboard.js:15
+#: build/admin-dashboard.js:198
 msgid "bBlocks enhances the Gutenberg editor with over 60 custom blocks for layout, content, and design, turning it into a powerful WordPress page builder."
 msgstr ""
 
 #. translators: %s: Plugin rating, e.g. 4.5.
-#: build/admin-dashboard.js:16
+#: build/admin-dashboard.js:201
 #, js-format
 msgid "%s out of 5"
 msgstr ""
 
-#: build/admin-dashboard.js:16
-#: build/admin-dashboard.js:17
+#: build/admin-dashboard.js:202
+#: build/admin-dashboard.js:206
 msgid "Active"
 msgstr ""
 
-#: build/admin-dashboard.js:16
+#: build/admin-dashboard.js:202
 msgid "Activate in Plugins"
 msgstr ""
 
-#: build/admin-dashboard.js:16
+#: build/admin-dashboard.js:202
 msgid "View & Install"
 msgstr ""
 
 #. translators: %s: Number of active installations, e.g. 20k.
-#: build/admin-dashboard.js:17
+#: build/admin-dashboard.js:205
 #, js-format
 msgid "%s+ active installs"
 msgstr ""
 
-#: build/admin-dashboard.js:17
+#: build/admin-dashboard.js:208
 msgid "Made by bPlugins"
 msgstr ""
 
-#: build/admin-dashboard.js:17
+#: build/admin-dashboard.js:209
 msgid "Discover more plugins from our team"
 msgstr ""
 
-#: build/admin-dashboard.js:17
+#: build/admin-dashboard.js:209
 msgid "Hand-crafted WordPress plugins built with the same care and quality. Each one opens on WordPress's own install screen."
 msgstr ""
 
-#: build/admin-dashboard.js:17
+#: build/admin-dashboard.js:210
 msgid "Search plugins…"
 msgstr ""
 
-#: build/admin-dashboard.js:17
+#: build/admin-dashboard.js:211
 msgid "Sort by"
 msgstr ""
 
-#: build/admin-dashboard.js:17
+#: build/admin-dashboard.js:211
 msgid "Popular"
 msgstr ""
 
-#: build/admin-dashboard.js:17
+#: build/admin-dashboard.js:211
 msgid "Top Rated"
 msgstr ""
 
-#: build/admin-dashboard.js:17
+#: build/admin-dashboard.js:211
 msgid "A–Z"
 msgstr ""
 
 #. translators: %d: Number of plugins. <search /> is replaced with the search term.
-#: build/admin-dashboard.js:18
+#: build/admin-dashboard.js:213
 #, js-format
 msgid "<strong>%d</strong> plugin matching \"<search />\""
 msgid_plural "<strong>%d</strong> plugins matching \"<search />\""
@@ -757,1087 +634,1232 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: Number of plugins.
-#: build/admin-dashboard.js:19
+#: build/admin-dashboard.js:214
 #, js-format
 msgid "<strong>%d</strong> plugin"
 msgid_plural "<strong>%d</strong> plugins"
 msgstr[0] ""
 msgstr[1] ""
 
-#: build/admin-dashboard.js:19
+#: build/admin-dashboard.js:215
 msgid "No plugins match"
 msgstr ""
 
-#: build/admin-dashboard.js:19
+#: build/admin-dashboard.js:215
 msgid "Try a different keyword."
 msgstr ""
 
-#: build/admin-dashboard.js:19
+#: build/admin-dashboard.js:217
 msgid "Plugin from bPlugins"
 msgstr ""
 
-#: build/admin-dashboard.js:19
+#: build/admin-dashboard.js:217
 msgid "Toggle navigation"
 msgstr ""
 
-#: build/admin-dashboard.js:19
+#: build/admin-dashboard.js:218
 msgid "Our Plugins"
 msgstr ""
 
-#: build/admin-dashboard.js:19
+#: build/admin-dashboard.js:218
 msgid "Upgrade Pro"
 msgstr ""
 
-#: build/admin-dashboard.js:19
+#: build/admin-dashboard.js:218
 msgid "Welcome"
 msgstr ""
 
-#: build/admin-dashboard.js:19
+#: build/admin-dashboard.js:218
 msgid "Demos"
 msgstr ""
 
-#: build/admin-dashboard.js:19
+#: build/admin-dashboard.js:219
 msgid "Feature Comparison"
 msgstr ""
 
-#: build/admin-dashboard.js:19
+#: build/admin-dashboard.js:221
+msgid "Plugin active"
+msgstr ""
+
+#. translators: %s: Plugin name.
+#: build/admin-dashboard.js:223
+#, js-format
+msgid "Welcome to %s"
+msgstr ""
+
+#. translators: %s: Current user's first name.
+#: build/admin-dashboard.js:224
+#, js-format
+msgid "Hi <strong>%s</strong>,"
+msgstr ""
+
+#: build/admin-dashboard.js:224
+msgid "Watch the quick start video (opens in a new tab)"
+msgstr ""
+
+#: build/admin-dashboard.js:224
+msgid "Watch quick start · 2 min"
+msgstr ""
+
+#: build/admin-dashboard.js:226
+#: build/index.js:112
+msgid "Read Documentation"
+msgstr ""
+
+#: build/admin-dashboard.js:226
+msgid "View Demos"
+msgstr ""
+
+#: build/admin-dashboard.js:227
+msgid "Getting Started"
+msgstr ""
+
+#: build/admin-dashboard.js:227
+msgid "Pick how you'd like to start with the plugin - the steps below adapt to your workflow."
+msgstr ""
+
+#. translators: %s: Getting started tab label.
+#: build/admin-dashboard.js:231
+#, js-format
+msgid "Read the %s Documentation"
+msgstr ""
+
+#: build/admin-dashboard.js:231
+msgid "Read the Full Documentation"
+msgstr ""
+
+#: build/admin-dashboard.js:231
+msgid "Browse guides, settings reference, and examples for every feature."
+msgstr ""
+
+#: build/admin-dashboard.js:231
+msgid "Read Documentation →"
+msgstr ""
+
+#: build/admin-dashboard.js:232
+msgid "Watch Tutorial (opens in a new tab)"
+msgstr ""
+
+#: build/admin-dashboard.js:234
+msgid "Watch Tutorial"
+msgstr ""
+
+#: build/admin-dashboard.js:235
+msgid "Release Notes(Changelog)..."
+msgstr ""
+
+#: build/admin-dashboard.js:237
+msgid "Need any Assistance?"
+msgstr ""
+
+#: build/admin-dashboard.js:237
+msgid "Our Expert Support Team is always ready to help you out promptly."
+msgstr ""
+
+#: build/admin-dashboard.js:237
+#: build/index.js:112
+msgid "Contact Support"
+msgstr ""
+
+#: build/admin-dashboard.js:237
+msgid "Join Our Community"
+msgstr ""
+
+#: build/admin-dashboard.js:238
+msgid "Get tutorials, plugin updates, feature announcements, and support from other WordPress users."
+msgstr ""
+
+#: build/admin-dashboard.js:238
+msgid "Join Now →"
+msgstr ""
+
+#: build/admin-dashboard.js:238
+msgid "Request a Feature"
+msgstr ""
+
+#: build/admin-dashboard.js:238
+msgid "Have an idea that would make this plugin even better? Let us know, we love hearing from you."
+msgstr ""
+
+#: build/admin-dashboard.js:239
+msgid "Submit Request →"
+msgstr ""
+
+#: build/admin-dashboard.js:239
+msgid "Loving This Plugin? ⭐"
+msgstr ""
+
+#: build/admin-dashboard.js:239
+msgid "We're a small team pouring our heart into this plugin, your honest review keeps us going and helps others discover it. It only takes 30 seconds."
+msgstr ""
+
+#: build/admin-dashboard.js:239
+msgid "Leave a Review"
+msgstr ""
+
+#: build/admin-dashboard.js:241
+msgid "Free Plan"
+msgstr ""
+
+#: build/admin-dashboard.js:241
+msgid "Upgrade to Pro"
+msgstr ""
+
+#: build/admin-dashboard.js:245
 msgid "B Social Share is a lightweight and easy-to-use WordPress plugin that allows visitors to share your website pages or posts across popular social networks and messaging platforms. It helps increase your content reach and engagement by making social sharing simple and accessible for users."
 msgstr ""
 
-#: build/admin-dashboard.js:19
+#: build/admin-dashboard.js:248
 msgid "Start Now"
 msgstr ""
 
-#: build/admin-dashboard.js:19
+#: build/admin-dashboard.js:248
 msgid "Gutenberg Block"
 msgstr ""
 
-#: build/admin-dashboard.js:19
+#: build/admin-dashboard.js:248
 msgid "Sharing Icons"
 msgstr ""
 
-#: build/admin-dashboard.js:19
+#: build/admin-dashboard.js:249
 msgid "Features"
 msgstr ""
 
-#: build/admin-dashboard.js:19
+#: build/admin-dashboard.js:249
 msgid "Gutenberg"
 msgstr ""
 
-#: build/admin-dashboard.js:19
+#: build/admin-dashboard.js:249
 msgid "Add the Social Share Block"
 msgstr ""
 
-#: build/admin-dashboard.js:19
+#: build/admin-dashboard.js:249
 msgid "Open the block editor on any page/post. Click <strong>+</strong> or type <strong>/Social Share</strong>."
 msgstr ""
 
-#: build/admin-dashboard.js:19
+#: build/admin-dashboard.js:249
 msgid "Open Editor"
 msgstr ""
 
-#: build/admin-dashboard.js:19
+#: build/admin-dashboard.js:249
 msgid "Choose networks & theme"
 msgstr ""
 
-#: build/admin-dashboard.js:19
+#: build/admin-dashboard.js:250
 msgid "Select social networks, messenger platforms, and choose a theme."
 msgstr ""
 
-#: build/admin-dashboard.js:19
+#: build/admin-dashboard.js:250
 msgid "Customize style"
 msgstr ""
 
-#: build/admin-dashboard.js:19
+#: build/admin-dashboard.js:250
 msgid "Configure alignment, size, gap, margins, borders and shadow."
 msgstr ""
 
-#: build/admin-dashboard.js:19
+#: build/admin-dashboard.js:250
 msgid "Publish"
 msgstr ""
 
-#: build/admin-dashboard.js:19
+#: build/admin-dashboard.js:250
 msgid "Hit Publish / Update to see the live sharing buttons on your site."
 msgstr ""
 
-#: build/admin-dashboard.js:19
+#: build/admin-dashboard.js:251
 msgid "Create sharing config"
 msgstr ""
 
-#: build/admin-dashboard.js:19
+#: build/admin-dashboard.js:251
 msgid "Go to B Social Share CPT page and add a new sharing button configuration."
 msgstr ""
 
-#: build/admin-dashboard.js:19
+#: build/admin-dashboard.js:251
 msgid "Create New"
 msgstr ""
 
-#: build/admin-dashboard.js:19
+#: build/admin-dashboard.js:251
 msgid "Copy shortcode"
 msgstr ""
 
-#: build/admin-dashboard.js:19
+#: build/admin-dashboard.js:251
 msgid "Copy the shortcode generated for your layout (e.g., <code>[social-share id=\"123\"]</code>) from the list table."
 msgstr ""
 
-#: build/admin-dashboard.js:19
+#: build/admin-dashboard.js:252
 msgid "All Layouts"
 msgstr ""
 
-#: build/admin-dashboard.js:19
+#: build/admin-dashboard.js:252
 msgid "Paste anywhere"
 msgstr ""
 
-#: build/admin-dashboard.js:19
+#: build/admin-dashboard.js:252
 msgid "Paste the shortcode into any post, page, widget, or page builder."
 msgstr ""
 
-#: build/admin-dashboard.js:19
+#: build/admin-dashboard.js:252
 msgid "Elementor"
 msgstr ""
 
-#: build/admin-dashboard.js:19
+#: build/admin-dashboard.js:252
 msgid "Copy Shortcode"
 msgstr ""
 
-#: build/admin-dashboard.js:19
+#: build/admin-dashboard.js:253
 msgid "Create and configure your social share, then copy the shortcode <code>[social-share id=POST_ID]</code> from the list."
 msgstr ""
 
-#: build/admin-dashboard.js:19
+#: build/admin-dashboard.js:253
 msgid "Open Elementor"
 msgstr ""
 
-#: build/admin-dashboard.js:19
+#: build/admin-dashboard.js:253
 msgid "Open any page or post with the Elementor Editor."
 msgstr ""
 
-#: build/admin-dashboard.js:19
+#: build/admin-dashboard.js:253
 msgid "Add Shortcode Widget"
 msgstr ""
 
-#: build/admin-dashboard.js:19
+#: build/admin-dashboard.js:253
 msgid "Search for the <strong>Shortcode</strong> widget in the Elementor panel and drag it to your section."
 msgstr ""
 
-#: build/admin-dashboard.js:19
+#: build/admin-dashboard.js:254
 msgid "Paste and Save"
 msgstr ""
 
-#: build/admin-dashboard.js:19
+#: build/admin-dashboard.js:254
 msgid "Paste your share shortcode into the widget settings and save the page."
 msgstr ""
 
-#: build/admin-dashboard.js:19
+#: build/admin-dashboard.js:265
 msgid "View More Changelogs"
 msgstr ""
 
-#: build/admin-dashboard.js:19
+#: build/admin-dashboard.js:265
 msgid "See All Demos"
 msgstr ""
 
-#: build/admin-dashboard.js:19
+#: build/admin-dashboard.js:269
 msgid "Buy Now ➜"
 msgstr ""
 
-#: build/admin-dashboard.js:19
+#: build/admin-dashboard.js:269
 msgid "Popular Social Network Icons"
 msgstr ""
 
-#: build/admin-dashboard.js:19
+#: build/admin-dashboard.js:270
 msgid "Icon Size, Color & Background"
 msgstr ""
 
-#: build/admin-dashboard.js:19
+#: build/admin-dashboard.js:270
 msgid "Row or Column Layout Direction"
 msgstr ""
 
-#: build/admin-dashboard.js:19
+#: build/admin-dashboard.js:270
 msgid "ShortCode to use Social Share anywhere"
 msgstr ""
 
-#: build/admin-dashboard.js:19
+#: build/admin-dashboard.js:270
 msgid "Border & Shadow Styling"
 msgstr ""
 
-#: build/admin-dashboard.js:19
+#: build/admin-dashboard.js:271
 msgid "Animated Icon Theme"
 msgstr ""
 
-#: build/admin-dashboard.js:19
+#: build/admin-dashboard.js:271
 msgid "Button with Text Theme"
 msgstr ""
 
-#: build/admin-dashboard.js:19
+#: build/admin-dashboard.js:271
 msgid "Hover Transform Animations"
 msgstr ""
 
-#: build/admin-dashboard.js:19
+#: build/admin-dashboard.js:271
 msgid "Relative, Absolute & Fixed Position"
 msgstr ""
 
-#: build/admin-dashboard.js:19
+#: build/admin-dashboard.js:271
 msgid "Show Social Network Labels"
 msgstr ""
 
-#: build/admin-dashboard.js:19
+#: build/admin-dashboard.js:271
 msgid "Click to Chat block – WhatsApp/Messenger/Telegram contact button"
 msgstr ""
 
-#: build/admin-dashboard.js:19
+#: build/admin-dashboard.js:271
 msgid "Share Locker block – lock content until visitors share the page"
 msgstr ""
 
-#: build/admin-dashboard.js:19
+#: build/admin-dashboard.js:272
 msgid "Share Card block – Open Graph preview card with native share"
 msgstr ""
 
-#: build/admin-dashboard.js:19
+#: build/admin-dashboard.js:272
 msgid "QR Code Share block – scannable QR to open on mobile"
 msgstr ""
 
-#: build/admin-dashboard.js:19
+#: build/admin-dashboard.js:272
 msgid "Highlight to Share block – select any text to share it"
 msgstr ""
 
-#: build/admin-dashboard.js:19
+#: build/admin-dashboard.js:272
 msgid "Floating Share Bar block – sticky scroll-following share bar"
 msgstr ""
 
-#: build/admin-dashboard.js:19
+#: build/admin-dashboard.js:272
 msgid "Click to Share block – tweetable / shareable highlighted quotes"
 msgstr ""
 
-#: build/admin-dashboard.js:19
+#: build/admin-dashboard.js:273
 msgid "Follow Buttons block – social profile follow/subscribe buttons"
 msgstr ""
 
-#: build/admin-dashboard.js:19
+#: build/admin-dashboard.js:273
 msgid "Share Count Total block – animated social-proof counter"
 msgstr ""
 
-#: build/admin-dashboard.js:19
+#: build/admin-dashboard.js:273
 msgid "Share Modal Trigger block – popup share with native & copy link"
 msgstr ""
 
-#: build/admin-dashboard.js:19
+#: build/admin-dashboard.js:273
 msgid "AI Social Sharing block – summarize or discuss a post in ChatGPT, Claude and other assistants"
 msgstr ""
 
-#: build/admin-dashboard.js:19
+#: build/admin-dashboard.js:274
 msgid "Share Display – add buttons across the site, in a popup or in a fly-in"
 msgstr ""
 
-#: build/admin-dashboard.js:19
+#: build/admin-dashboard.js:274
 msgid "Auto Post – publish new posts to your social accounts"
 msgstr ""
 
-#: build/admin-dashboard.js:19
+#: build/admin-dashboard.js:274
 msgid "Share Analytics – share trends, top networks and top content"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:43
 msgid "Palette"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:44
 msgid "Custom"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:44
 msgid "Global Colors"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:45
 msgid "Customize"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:45
 msgid "Theme Colors"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:47
 msgid "Reset"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:49
+#: build/index.js:57
+#: build/index.js:129
+#: build/index.js:136
 msgid "Color:"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:50
 msgid "Enter URL"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:51
+#: build/index.js:113
+#: build/index.js:117
 msgid "Solid"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:52
+#: build/index.js:117
 msgid "Gradient"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:52
+#: build/index.js:58
 msgid "Image"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:52
+#: build/index.js:53
+#: build/index.js:117
+#: build/index.js:137
+#: build/index.js:144
 msgid "Default"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:52
 msgid "Initial"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:52
+#: build/index.js:117
 msgid "Scroll"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:52
 msgid "Fixed"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:52
 msgid "Local"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:53
 msgid "No Repeat"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:53
 msgid "Repeat"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:53
 msgid "Repeat X"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:53
 msgid "Repeat Y"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:53
 msgid "Cover"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:53
+#: build/index.js:117
 msgid "Auto"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:53
 msgid "Contain"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:54
 msgid "Background"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:56
 msgid "Type:"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:58
+#: build/index.js:61
 msgid "Clear"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:59
 msgid "Position"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:59
 msgid "Attachment:"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:59
 msgid "Repeat:"
 msgstr ""
 
-#: build/index.js:1
-#: build/index.js:2
+#: build/index.js:60
+#: build/index.js:161
 msgid "Size:"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:60
 msgid "Overlay Color:"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:111
 msgid "Help"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:112
 msgid "Rate Plugin"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:113
 msgid "Other Plugins"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:113
 msgid "Normal"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:113
 msgid "Hover"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:113
 msgid "Dashed"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:113
 msgid "Dotted"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:113
 msgid "Double"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:113
 msgid "Groove"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:114
 msgid "Inset"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:114
 msgid "Outset"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:114
 msgid "Ridge"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:114
 msgid "All Sides"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:114
 msgid "Top"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:115
 msgid "Right"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:115
 msgid "Bottom"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:115
 msgid "Left"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:115
 msgid "Top Right"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:115
 msgid "Top Bottom"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:115
 msgid "Top Left"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:115
 msgid "Top Right Bottom"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:116
 msgid "Top Right Left"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:116
 msgid "Top Bottom Left"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:116
 msgid "Right Bottom"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:116
 msgid "Right Left"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:116
 msgid "Right Bottom Left"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:116
 msgid "Bottom Left"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:116
 msgid "Rose Pink"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:116
 msgid "Sky Blue"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:116
 msgid "Sunset Orange"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:117
 msgid "Emerald Green"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:117
 msgid "Lavender Red"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:117
 msgid "Violet Purple"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:117
 msgid "Hidden"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:117
 msgid "Visible"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:117
 msgid "None"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:118
 msgid "Fade Up"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:118
 msgid "Fade Down"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:118
 msgid "Fade Left"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:118
 msgid "Fade Right"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:118
 msgid "Fade Up Left"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:118
 msgid "Fade Up Right"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:118
 msgid "Fade Down Left"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:118
 msgid "Fade Down Right"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:118
 msgid "Flip Left"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:118
 msgid "Flip Right"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:118
 msgid "Flip Up"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:118
 msgid "Flip Down"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:119
 msgid "Zoom In"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:119
 msgid "Zoom In Up"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:119
 msgid "Zoom In Down"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:119
 msgid "Zoom In Left"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:119
 msgid "Zoom In Right"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:119
 msgid "Zoom Out"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:119
 msgid "Zoom Out Up"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:119
 msgid "Zoom Out Down"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:119
 msgid "Zoom Out Right"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:119
 msgid "Zoom Out Left"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:121
 msgid "Select Icon:"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:123
 msgid "Search & Select Icon"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:124
 msgid "Icon Size:"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:124
 msgid "Color Type:"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:125
 msgid "Icon Color:"
 msgstr ""
 
-#: build/index.js:1
-#: build/index.js:2
+#: build/index.js:125
+#: build/index.js:163
 msgid "Border:"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:127
 msgid "Top-left"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:127
 msgid "Top-right"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:127
 msgid "Bottom-right"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:127
 msgid "Bottom-left"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:128
 msgid "Width:"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:129
 msgid "Style:"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:129
 msgid "Sides:"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:130
 msgid "Radius:"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:132
 msgid "Shadow"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:134
 msgid "Horizontal Offset:"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:134
 msgid "Vertical Offset:"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:135
 msgid "Blur:"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:135
 msgid "Blur cannot be negative value!"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:136
 msgid "Spreed:"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:136
 msgid "Shadow Inset?"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:137
 msgid "General"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:137
 msgid "Style"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:137
 msgid "Theme 1"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:137
 msgid "Theme 2"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:138
 msgid "Theme 3"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:138
 msgid "Social Networks"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:138
 msgid "Mobile Messenger"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:138
 msgid "Facebook"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:138
 msgid "Twitter"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:138
 msgid "LinkedIn"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:138
 msgid "Pinterest"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:139
 msgid "Blogger"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:139
 msgid "WordPress"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:139
 msgid "Copy Link"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:139
 msgid "Tumblr"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:139
 msgid "Reddit"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:139
 msgid "LiveJournal"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:139
 msgid "Evernote"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:140
 msgid "Flipboard"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:140
 msgid "Mix"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:140
 msgid "Buffer"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:140
 msgid "Instapaper"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:140
 msgid "Meneame"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:140
 msgid "Weibo"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:140
 msgid "Xing"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:140
 msgid "Vkontakte (VK)"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:140
 msgid "Odnoklassniki"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:141
 msgid "My World@Mail.Ru"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:141
 msgid "LiveInternet"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:141
 msgid "SMS"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:141
 msgid "Telegram"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:141
 msgid "Viber"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:141
 msgid "WhatsApp"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:141
 msgid "WeChat"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:142
 msgid "LINE"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:142
 msgid "Digg (closed)"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:142
 msgid "Pocket (closed)"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:142
 msgid "Baidu (closed)"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:142
 msgid "RenRen (closed)"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:142
 msgid "Skype (closed)"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:142
 msgid "Surfingbird (closed)"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:144
 msgid "Theme One"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:144
 msgid "Theme Two"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:144
 msgid "Theme Three"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:146
 msgid "Share Display"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:146
 msgid "Auto-insert buttons on posts, pages and products"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:146
 msgid "Share popup and animated fly-ins"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:147
 msgid "Share Analytics"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:147
 msgid "Share trends for 7 / 15 / 30 days"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:147
 msgid "Top networks and top shared content"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:147
 msgid "Auto Post"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:147
 msgid "Publish new posts to Facebook, LinkedIn, X, Threads, Pinterest, Telegram, Discord, Bluesky & Mastodon"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:147
 msgid "Rules, schedules, logs and share templates"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:148
 msgid "Pro Features"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:148
 msgid "11 Premium Blocks"
 msgstr ""
 
-#: build/index.js:1
-msgid "Unlock All Pro Features"
+#: build/index.js:149
+msgid "See Pro features"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:149
 msgid "(opens in a new tab)"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:153
 msgid "Theme Switch"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:153
 msgid "Theme :"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:155
 msgid "Layout Direction"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:155
 msgid "Row"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:155
 msgid "Column"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:155
 msgid "Row Gap:"
 msgstr ""
 
-#: build/index.js:1
+#: build/index.js:156
 msgid "Add or Remove socials"
 msgstr ""
 
 #. translators: %d: Position of the social network in the list, starting at 1.
-#: build/index.js:2
+#: build/index.js:157
 #, js-format
 msgid "Social No %d:"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:157
 msgid "Network Type:"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:158
 msgid "Network:"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:158
 msgid "Upload Icon?"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:159
 msgid "Icon:"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:159
 msgid "Enter Icon URL"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:160
 msgid "Remove"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:160
 msgid "Duplicate"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:160
+#: build/index.js:161
 msgid "Add New Social"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:161
 msgid "Social Icon Style"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:161
 msgid "Background:"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:162
 msgid "Padding:"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:162
 msgid "Space Between:"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:163
 msgid "Shadow:"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:165
 msgid "Social Icons Alignment"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:165
 msgid "Social Icons in left"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:165
 msgid "Social Icons in center"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:165
 msgid "Social Icons in right"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:188
 #: build/shortcode.js:1
+#: build/shortcode.js:2
 msgid "Copied Successfully!"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:188
+#: build/index.js:189
 msgid "Copy To Clipboard"
 msgstr ""
 
-#: build/index.js:2
+#: build/index.js:191
 msgid "Copy the shortcode and use it anywhere."
 msgstr ""
 
-#: build/view.js:1
+#: build/view.js:25
 msgid "Failed to copy link. Please copy it manually."
 msgstr ""
 
-#: build/view.js:1
+#: build/view.js:25
 msgid "Clipboard API not supported. Please copy the URL manually."
 msgstr ""
 
-#: build/view.js:1
+#: build/view.js:27
 msgid "Link copied to clipboard!"
 msgstr ""
 
-#: build/view.js:1
+#: build/view.js:27
 msgid "Link copied. Paste it in WeChat to share."
 msgstr ""
 
-#: build/view.js:1
+#: build/view.js:28
 msgid "This service has closed, so the link was copied instead."
 msgstr ""
 

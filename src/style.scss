@@ -1,8 +1,4 @@
 .wp-block-bssb-social-share {
-	.dashicons {
-		font-family: dashicons !important;
-	}
-
 	* {
 		box-sizing: border-box;
 	}
@@ -51,18 +47,6 @@
 			}
 		}
 
-	}
-
-	.bssbSocialShare li.is-disabled {
-		opacity: .5;
-	}
-
-	.bssbSocialShare li.is-disabled i {
-		filter: grayscale(1);
-	}
-
-	h4 {
-		margin: 0px 3px;
 	}
 
 }

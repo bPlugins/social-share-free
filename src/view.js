@@ -35,8 +35,9 @@ document.addEventListener('DOMContentLoaded', () => {
 	});
 
 	// Modern Toast Notification for premium user feedback
+	// The script always makes its own element: one already on the page with this ID is not used.
+	let toast = null;
 	function getToast() {
-		let toast = document.getElementById('bssb-toast-notification');
 		if (!toast) {
 			toast = document.createElement('div');
 			toast.id = 'bssb-toast-notification';

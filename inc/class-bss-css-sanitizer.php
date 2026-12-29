@@ -162,7 +162,8 @@ if ( ! class_exists( 'BSSB_CSS_Sanitizer' ) ) {
 			}
 			if ( array_key_exists( 'image', $b ) ) {
 				$img          = self::arr( $b['image'] );
-				$img['url']   = isset( $img['url'] ) && is_string( $img['url'] ) ? esc_url_raw( $img['url'], array( 'http', 'https' ) ) : '';
+				// WordPress stores & as &amp; in blocks saved by users without unfiltered_html.
+				$img['url']   = isset( $img['url'] ) && is_string( $img['url'] ) ? esc_url_raw( str_replace( '&amp;', '&', $img['url'] ), array( 'http', 'https' ) ) : '';
 				$out['image'] = $img;
 			}
 
@@ -228,23 +229,16 @@ if ( ! class_exists( 'BSSB_CSS_Sanitizer' ) ) {
 				$attrs['socials'] = $socials;
 			}
 
-			foreach ( array( 'background', 'hoverBackground' ) as $key ) {
-				if ( isset( $attrs[ $key ] ) ) {
-					$attrs[ $key ] = self::background( $attrs[ $key ] );
-				}
+			if ( isset( $attrs['background'] ) ) {
+				$attrs['background'] = self::background( $attrs['background'] );
 			}
-			foreach ( array( 'border', 'hoverBorder' ) as $key ) {
-				if ( isset( $attrs[ $key ] ) ) {
-					$attrs[ $key ] = self::border( $attrs[ $key ] );
-				}
+			if ( isset( $attrs['border'] ) ) {
+				$attrs['border'] = self::border( $attrs['border'] );
 			}
 			if ( isset( $attrs['shadow'] ) ) {
 				$attrs['shadow'] = self::shadow( $attrs['shadow'] );
 			}
-			if ( isset( $attrs['hoverIconColor'] ) ) {
-				$attrs['hoverIconColor'] = self::color( $attrs['hoverIconColor'] );
-			}
-			foreach ( array( 'alignment', 'size', 'gap', 'padding', 'margin', 'direction', 'transform', 'positionType' ) as $key ) {
+			foreach ( array( 'alignment', 'size', 'gap', 'padding', 'margin', 'direction' ) as $key ) {
 				if ( isset( $attrs[ $key ] ) ) {
 					$attrs[ $key ] = self::value( $attrs[ $key ] );
 				}

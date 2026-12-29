@@ -11,7 +11,7 @@ License URI: https://www.gnu.org/licenses/gpl-3.0.txt
 
 Add lightweight social share buttons to WordPress posts and pages. Gutenberg-native, fully customizable, with shortcode support and share themes.
  
-== Description ==
+== Description == 
  
 **Turn every reader into a promoter – add fast, fully customizable social share buttons to any post or page without slowing your site down.**
 
@@ -173,6 +173,12 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 * Fix: The plugin's CSS classes and animations have their own prefix, so they do not mix with a theme or another plugin. The old icon classes stay for custom CSS.
 * Fix: Visitor messages and dashboard texts can be translated.
 * Security: Fixed a CSS injection issue (Contributor+) where the ID of a copied block element was written into the front-end stylesheet without escaping.
+* Security: A saved block value can no longer add its own style settings on the front end (Contributor+).
+* Security: A block saved with an invalid icon value no longer stops the page with an error, and an icon keeps only Font Awesome classes (Contributor+).
+* Security: Saved layouts are readable through the REST API only for users who can edit posts.
+* Update: The block's editor styles stay inside its own settings panels, and unused styles and icons are removed.
+* Update: LICENSE.txt has the full licence text and the notices of the bundled libraries.
+* New: [bssb-social-share] works the same as [social-share], which stays.
 
 Older releases are in [changelog.txt on GitHub](https://github.com/bPlugins/social-share-free/blob/main/changelog.txt).
 

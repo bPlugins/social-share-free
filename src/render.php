@@ -1,11 +1,24 @@
 <?php
 if (!defined('ABSPATH')) exit;
 $bssb_id = wp_unique_id('bssbSocialShare-');
+
+// A saved value of the wrong type (an array instead of text) counts as empty: esc_url() stops the page with a fatal error on an array.
+$bssb_text = static function ( $value ) {
+	return is_string( $value ) ? $value : '';
+};
+
+// Only Font Awesome classes, the ones the icon picker saves. Another class could give the icon the theme's or WordPress's own styles.
+$bssb_icon_class = static function ( $value ) use ( $bssb_text ) {
+	$classes = preg_split( '/\s+/', $bssb_text( $value ), -1, PREG_SPLIT_NO_EMPTY );
+
+	return implode( ' ', preg_grep( '/^fa[a-z0-9-]*$/', $classes ) );
+};
+
 $bssb_socials = is_array($attributes['socials'] ?? null) ? $attributes['socials'] : [];
 $bssb_has_fa_icon = false;
 if (is_array($bssb_socials)) {
 	foreach ($bssb_socials as $bssb_social) {
-		if (!empty($bssb_social['icon']['class'])) {
+		if (is_array($bssb_social) && !empty($bssb_social['icon']['class'])) {
 			$bssb_has_fa_icon = true;
 			break;
 		}
@@ -66,9 +79,13 @@ $bssb_network_names = [
 	'whatsapp'      => 'WhatsApp',
 	'line'          => 'LINE',
 ];
+
+// esc_attr() keeps an existing entity such as &quot; as it is, and the browser would read it as a quote that ends the JSON string.
+// JSON_HEX_AMP writes & as \u0026, so a saved value cannot add its own settings.
+$bssb_json = wp_json_encode( $bssb_allowed_attributes, JSON_HEX_AMP );
 ?>
 
-<div <?php echo get_block_wrapper_attributes(); ?> id="<?php echo esc_attr( $bssb_id ); ?>" data-attributes="<?php echo esc_attr( wp_json_encode( $bssb_allowed_attributes ) ); ?>">
+<div <?php echo get_block_wrapper_attributes(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Core escapes every attribute it returns. ?> id="<?php echo esc_attr( $bssb_id ); ?>" data-attributes="<?php echo esc_attr( $bssb_json ); ?>">
 	<div class="bssbStyle"></div>
 
 	<ul class="bssbSocialShare" role="group" aria-label="<?php esc_attr_e( 'Share this page', 'b-social-share' ); ?>">
@@ -81,18 +98,21 @@ $bssb_network_names = [
 			'sms', 'skype', 'telegram', 'viber', 'whatsapp', 'wechat', 'line'
 		];
 		foreach ($bssb_socials as $bssb_index => $bssb_social) {
+			if (!is_array($bssb_social)) {
+				continue;
+			}
 
 			$bssb_network = $bssb_social['network'] ?? '';
 			if (!in_array($bssb_network, $bssb_allowed_networks, true)) {
 				continue;
 			}
-			$bssb_isUpIcon = $bssb_social['isUpIcon'] ?? false;
-			$bssb_upIcon = $bssb_social['upIcon'] ?? [];
-			$bssb_icon = $bssb_social['icon'] ?? [];
+			$bssb_isUpIcon = !empty($bssb_social['isUpIcon']);
+			$bssb_upIcon = is_array($bssb_social['upIcon'] ?? null) ? $bssb_social['upIcon'] : [];
+			$bssb_icon = is_array($bssb_social['icon'] ?? null) ? $bssb_social['icon'] : [];
 
-			$bssb_upIconUrl = $bssb_upIcon['url'] ?? '';
-			$bssb_upIconAlt = $bssb_upIcon['alt'] ?? '';
-			$bssb_iconClass = $bssb_icon['class'] ?? '';
+			$bssb_upIconUrl = $bssb_text($bssb_upIcon['url'] ?? '');
+			$bssb_upIconAlt = $bssb_text($bssb_upIcon['alt'] ?? '');
+			$bssb_iconClass = $bssb_icon_class($bssb_icon['class'] ?? '');
 
 			// classes
 			$bssb_li_classes = [

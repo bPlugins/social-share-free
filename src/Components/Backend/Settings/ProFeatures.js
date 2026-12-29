@@ -41,7 +41,7 @@ const ProFeatures = ({ pricingUrl }) => <div className='bssbProFeatures'>
 	</div>)}
 
 	<a className='bssbProFeatures__button' href={pricingUrl} target='_blank' rel='noopener noreferrer'>
-		{__('Unlock All Pro Features', 'b-social-share')}
+		{__('See Pro features', 'b-social-share')}
 		<span className='screen-reader-text'>{__('(opens in a new tab)', 'b-social-share')}</span>
 	</a>
 </div>;

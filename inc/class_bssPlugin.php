@@ -9,6 +9,8 @@ if (!class_exists('BSSB_Plugin')) {
             add_action('init', [__CLASS__, 'bssb_social_share_block_post_type']);
             add_action('plugins_loaded', [$this, 'bssb_plugins_dependency']);
             add_shortcode('social-share', [$this, 'bssb_shortcode_handler']);
+            // The same shortcode with the plugin's prefix, for sites where another plugin also uses [social-share].
+            add_shortcode('bssb-social-share', [$this, 'bssb_shortcode_handler']);
             add_action('wp_enqueue_scripts', [$this, 'bssb_enqueue_shortcode_assets']);
         }
 
@@ -42,7 +44,7 @@ if (!class_exists('BSSB_Plugin')) {
                 'show_in_rest' => true,
                 'rest_base' => 'social_share_cpt',
                 'rest_namespace' => 'bssb/v1',
-                'menu_position' => 20,
+                'rest_controller_class' => 'BSSB_REST_Layouts_Controller',
                 'menu_icon' => 'dashicons-share',
                 'template' => [['bssb/social-share']],
                 'template_lock' => 'all',
@@ -70,7 +72,7 @@ if (!class_exists('BSSB_Plugin')) {
         public function bssb_enqueue_shortcode_assets()
         {
             global $post;
-            if (is_a($post, 'WP_Post') && has_shortcode($post->post_content, 'social-share')) {
+            if (is_a($post, 'WP_Post') && (has_shortcode($post->post_content, 'social-share') || has_shortcode($post->post_content, 'bssb-social-share'))) {
                 wp_enqueue_style('bssb-font-awesome');
                 wp_enqueue_style('bssb-social-share-style');
                 wp_enqueue_script('bssb-social-share-view-script');

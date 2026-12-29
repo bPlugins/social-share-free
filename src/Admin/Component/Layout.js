@@ -1,8 +1,7 @@
 import { __ } from "@wordpress/i18n";
 import { Outlet, Link, useLocation } from "react-router-dom";
 
-// The free header (bpl-tools 2.1.0): "Our Plugins" and "Upgrade Pro", no plan flag.
-import Header from "../../../../bpl-tools/Admin/Header/Free";
+import Header from "./Header";
 
 // The free plugin has no licence to activate, so there is no Activation tab.
 // Its one block is always on, so there is no Blocks tab either.

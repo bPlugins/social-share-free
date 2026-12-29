@@ -129,7 +129,9 @@ export const welcomeInfo = (adminUrl) => ({
                 "<strong>Fix:</strong> The copy button shows 'Copy link' on hover instead of an empty black mark.",
                 "<strong>Fix:</strong> The plugin's CSS classes and animations have their own prefix, so they do not mix with a theme or another plugin. The old icon classes stay for custom CSS.",
                 "<strong>Fix:</strong> Visitor messages and dashboard texts can be translated.",
-                "<strong>Security:</strong> Fixed a CSS injection issue (Contributor+) where the ID of a copied block element was written into the front-end stylesheet without escaping."
+                "<strong>Security:</strong> Fixed a CSS injection issue (Contributor+) where the ID of a copied block element was written into the front-end stylesheet without escaping.",
+                "<strong>Security:</strong> A saved block value can no longer add its own style settings, and an invalid icon value no longer stops the page (Contributor+).",
+                "<strong>Security:</strong> Saved layouts are readable through the REST API only for users who can edit posts."
             ]
         },
         {
@@ -263,6 +265,10 @@ export const welcomeInfo = (adminUrl) => ({
     changelogsReadMoreLabel: __('View More Changelogs', 'b-social-share')
 });
 
+// The plugins the Our Plugins page lists. Plugins closed on WordPress.org (Dec 2026: b-slider,
+// advanced-post-block, html5-audio-player, b-blocks) are left out; add them again once they are back.
+export const ourPluginSlugs = ['3d-viewer', 'html5-video-player', 'pdf-poster', 'advance-custom-html', 'document-emberdder', 'b-carousel-block', 'embed-lottie-player'];
+
 export const demoInfo = {
     allInOneLabel: __('See All Demos', 'b-social-share'),
     allInOneLink: 'https://bblockswp.com/demo/social-share-all-demo/',
@@ -273,32 +279,26 @@ export const demoInfo = {
             children: [
                 {
                     title: "B Social Share - Default",
-                    type: "iframe",
                     url: "https://bblockswp.com/demo/social-share-default/",
                 },
                 {
                     title: "B Social Share - Theme One",
-                    type: "iframe",
                     url: "https://bblockswp.com/demo/social-share-theme-one/",
                 },
                 {
                     title: "B Social Share - Theme Two",
-                    type: "iframe",
                     url: "https://bblockswp.com/demo/social-share-theme-two/",
                 },
                 {
                     title: "B Social Share - Theme Three",
-                    type: "iframe",
                     url: "https://bblockswp.com/demo/social-share-theme-three/",
                 },
                 {
                     title: "B Social Share - Theme Four (Pro)",
-                    type: "iframe",
                     url: "https://bblockswp.com/demo/social-share-theme-four/",
                 },
                 {
                     title: "B Social Share - Theme Five (Pro)",
-                    type: "iframe",
                     url: "https://bblockswp.com/demo/social-share-theme-five/",
                 }
             ]
@@ -306,67 +306,56 @@ export const demoInfo = {
         {
             icon: '',
             title: 'Share Count Total (Pro)',
-            type: 'iframe',
             url: 'https://bblockswp.com/demo/social-share-share-count-total/'
         },
         {
             icon: '',
             title: 'Floating Share Bar (Pro)',
-            type: 'iframe',
             url: 'https://bblockswp.com/demo/social-share-floating-share-bar/'
         },
         {
             icon: '',
             title: 'Click to Share (Pro)',
-            type: 'iframe',
             url: 'https://bblockswp.com/demo/social-share-click-to-share/'
         },
         {
             icon: '',
             title: 'Share Modal Trigger (Pro)',
-            type: 'iframe',
             url: 'https://bblockswp.com/demo/social-share-share-modal-trigger/'
         },
         {
             icon: '',
             title: 'Highlight to Share (Pro)',
-            type: 'iframe',
             url: 'https://bblockswp.com/demo/social-share-highlight-to-share/'
         },
         {
             icon: '',
             title: 'Follow Buttons (Pro)',
-            type: 'iframe',
             url: 'https://bblockswp.com/demo/social-share-follow-buttons/'
         },
         {
             icon: '',
             title: 'Share Card (Pro)',
-            type: 'iframe',
             url: 'https://bblockswp.com/demo/social-share-share-card/'
         },
         {
             icon: '',
             title: 'Share Locker (Pro)',
-            type: 'iframe',
             url: 'https://bblockswp.com/demo/social-share-share-locker/'
         },
         {
             icon: '',
             title: 'Click to Chat (Pro)',
-            type: 'iframe',
             url: 'https://bblockswp.com/demo/social-share-click-to-chat/'
         },
         {
             icon: '',
             title: 'QR Code Share (Pro)',
-            type: 'iframe',
             url: 'https://bblockswp.com/demo/social-share-qr-code-share/'
         },
         {
             icon: '',
             title: 'All Social Share',
-            type: 'iframe',
             url: 'https://bblockswp.com/demo/social-share-all-demo/'
         }
     ]

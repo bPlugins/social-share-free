@@ -19,7 +19,8 @@ import ProFeatures from './ProFeatures';
 const Settings = ({ attributes, setAttributes, activeIndex, setActiveIndex }) => {
 	const { socials, alignment, direction = '', theme, background, size, padding, margin, border, shadow, gap = '' } = attributes || {};
 
-	const pricingUrl = 'edit.php?post_type=social_share_cpt&page=social_share_Dashboard#/pricing';
+	// The public product page: the dashboard's Pricing page opens for administrators only.
+	const pricingUrl = 'https://bplugins.com/products/b-social-share/pricing/';
 
 	const addSocial = () => {
 		setAttributes({
@@ -123,7 +124,6 @@ const Settings = ({ attributes, setAttributes, activeIndex, setActiveIndex }) =>
 										setAttributes({
 											background: { type: 'solid', color: '#0000' },
 											border: { width: '0', color: '#0000' },
-											transform: "0px",
 											shadow: { hOffset: "0px", vOffset: "0px" }
 										}),
 										updateAllSocial('icon', primaryColors, 'color')
@@ -133,7 +133,6 @@ const Settings = ({ attributes, setAttributes, activeIndex, setActiveIndex }) =>
 										setAttributes({
 											background: { type: 'gradient', gradient: gradientValue },
 											border: { width: '0', color: '#0000' },
-											transform: "0px",
 											shadow: { hOffset: "0px", vOffset: "0px" }
 										}),
 										updateAllSocial('icon', '#fff', 'color')
@@ -143,7 +142,6 @@ const Settings = ({ attributes, setAttributes, activeIndex, setActiveIndex }) =>
 										setAttributes({
 											background: { type: 'solid', color: '#0000' },
 											border: { width: '2px', color: primaryColors },
-											transform: "0px",
 											shadow: { hOffset: "0px", vOffset: "0px" }
 										}),
 										updateAllSocial('icon', primaryColors, 'color')
@@ -153,7 +151,6 @@ const Settings = ({ attributes, setAttributes, activeIndex, setActiveIndex }) =>
 										setAttributes({
 											background: { type: 'gradient', gradient: gradientValue },
 											border: { width: '0', radius: "5%", color: '#0000' },
-											transform: "0px",
 											shadow: { color: "rgba(115, 121, 215, 1)", hOffset: "1px", vOffset: "3px" }
 										}),
 										updateAllSocial('icon', '#fff', 'color')
@@ -272,7 +269,6 @@ const Settings = ({ attributes, setAttributes, activeIndex, setActiveIndex }) =>
 						setAttributes({
 							background: { type: 'solid', color: '#0000' },
 							border: { width: '0', color: '#0000' },
-							transform: "0px",
 							shadow: { hOffset: "0px", vOffset: "0px" }
 						}),
 						updateAllSocial('icon', primaryColors, 'color')
@@ -282,7 +278,6 @@ const Settings = ({ attributes, setAttributes, activeIndex, setActiveIndex }) =>
 						setAttributes({
 							background: { type: 'gradient', gradient: gradientValue },
 							border: { width: '0', color: '#0000' },
-							transform: "0px",
 							shadow: { hOffset: "0px", vOffset: "0px" }
 						}),
 						updateAllSocial('icon', '#fff', 'color')
@@ -292,7 +287,6 @@ const Settings = ({ attributes, setAttributes, activeIndex, setActiveIndex }) =>
 						setAttributes({
 							background: { type: 'solid', color: '#0000' },
 							border: { width: '2px', color: primaryColors },
-							transform: "0px",
 							shadow: { hOffset: "0px", vOffset: "0px" }
 						}),
 						updateAllSocial('icon', primaryColors, 'color')
@@ -302,7 +296,6 @@ const Settings = ({ attributes, setAttributes, activeIndex, setActiveIndex }) =>
 						setAttributes({
 							background: { type: 'gradient', gradient: gradientValue },
 							border: { width: '0', radius: "5%", color: '#0000' },
-							transform: "0px",
 							shadow: { color: "rgba(115, 121, 215, 1)", hOffset: "1px", vOffset: "3px" }
 						}),
 						updateAllSocial('icon', '#fff', 'color')

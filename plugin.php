@@ -17,7 +17,7 @@
 if (!defined('ABSPATH')) {
     exit;
 }
-
+ 
 /**
  * Whether another copy of this plugin (normally Pro) runs on this site.
  *
@@ -104,6 +104,7 @@ if ($bssb_load) {
     }
 
     require_once BSSB_DIR_PATH . 'inc/class-bss-css-sanitizer.php';
+    require_once BSSB_DIR_PATH . 'inc/class-bss-rest-layouts-controller.php';
     require_once BSSB_DIR_PATH . 'inc/class_bssPlugin.php';
 
     function bssb_activate()

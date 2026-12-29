@@ -6,7 +6,8 @@
 	"license": "GPL-3.0-or-later",
 	"main": "build/index.js",
 	"files": [
-		"assets",
+		"assets/css",
+		"assets/webfonts",
 		"build",
 		"inc",
 		"languages",

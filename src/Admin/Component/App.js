@@ -5,9 +5,6 @@ import {
   Navigate,
 } from "react-router-dom";
 
-// The free variants (bpl-tools 2.1.0 and 3.1.0): no plan flag, Pro ad panel,
-// Pro badge or Pro modal in this bundle (WordPress.org guideline 5).
-import Welcome from "../../../../bpl-tools/Admin/Welcome/Free";
 import Demos from "../../../../bpl-tools/Admin/Demos";
 // PricingBase and FeatureCompareBase take the plan data from the plugin
 // (productInfo), so the dashboard makes no request to the bPlugins API. Our
@@ -17,7 +14,8 @@ import FeatureCompareBase from "../../../../bpl-tools/Admin/FeatureCompare/Base"
 import OurPlugins from "../../../../bpl-tools/Admin/OurPlugins";
 
 import Layout from "./Layout";
-import { demoInfo, pricingInfo, productInfo, welcomeInfo } from '../utilsData/data';
+import Welcome from "./Welcome";
+import { demoInfo, ourPluginSlugs, pricingInfo, productInfo, welcomeInfo } from '../utilsData/data';
 
 
 const App = (props) => {
@@ -48,7 +46,7 @@ const App = (props) => {
             element={<FeatureCompareBase plans={["free", "pro"]} {...props} product={productInfo} />}
           />
 
-          <Route path="our-plugins" element={<OurPlugins {...props} />} />
+          <Route path="our-plugins" element={<OurPlugins {...props} slugs={ourPluginSlugs} />} />
 
           <Route path="*" element={<Navigate to="/welcome" replace />} />
         </Route>
