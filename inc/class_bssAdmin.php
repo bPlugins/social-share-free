@@ -84,6 +84,8 @@ if (!class_exists('BSSB_Admin')) {
                         $dependencies = $asset['dependencies'];
                     }
                 }
+                // The Our Plugins page reads the installed plugins from the core data store.
+                $dependencies[] = 'wp-core-data';
                 wp_enqueue_script('bssb-admin-script', BSSB_DIR_URL . 'build/admin-dashboard.js', $dependencies, BSSB_PLUGIN_VERSION, true);
                 wp_enqueue_style('bssb-admin-style', BSSB_DIR_URL . 'build/admin-dashboard.css', false, BSSB_PLUGIN_VERSION);
                 wp_set_script_translations('bssb-admin-script', 'b-social-share', BSSB_DIR_PATH . 'languages');

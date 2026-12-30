@@ -14,7 +14,16 @@ const COLOR_KEYWORDS = /^(transparent|currentcolor|inherit|initial|unset|[a-z]{3
 const HEX_COLOR = /^#([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i;
 const FUNC_COLOR = /^(rgba?|hsla?|hwb|lab|lch|oklab|oklch|color)\([a-z0-9\s%.,/+-]*\)$/i;
 const VAR_VALUE = /^var\(--[a-z0-9_-]+\)$/i;
-const GRADIENT = /^(repeating-)?(linear|radial|conic)-gradient\(.+\)$/i;
+
+// Theme colours: var() with a fallback, light-dark() and color-mix().
+// Same rules as is_theme_color() in inc/class-bss-css-sanitizer.php.
+const PLAIN = '#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})|(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color)\\([a-z0-9\\s%.,/+-]*\\)|[a-z]{3,20}';
+const ONE = `(?:var\\(\\s*--[a-z0-9_-]+\\s*(?:,\\s*(?:${PLAIN})\\s*)?\\)|${PLAIN})`;
+const PART = `${ONE}(?:\\s+[0-9.]+%)?`;
+const MIX = `color-mix\\(\\s*in\\s+[a-z0-9-]{3,20}(?:\\s+(?:shorter|longer|increasing|decreasing)\\s+hue)?\\s*,\\s*${PART}\\s*,\\s*${PART}\\s*\\)`;
+const THEME_COLOR = new RegExp(`^(?:${ONE}|light-dark\\(\\s*${ONE}\\s*,\\s*${ONE}\\s*\\)|${MIX})$`, 'i');
+
+const GRADIENT =/^(repeating-)?(linear|radial|conic)-gradient\(.+\)$/i;
 const LENGTH = /^-?(\d+|\d*\.\d+)(px|em|rem|%|vw|vh|vmin|vmax|pt|ch|ex)?$/i;
 const BORDER_STYLES = ['none', 'hidden', 'dotted', 'dashed', 'solid', 'double', 'groove', 'ridge', 'inset', 'outset'];
 
@@ -45,7 +54,7 @@ export const sanitizeColor = (val, fallback = '') => {
 	const str = sanitizeCSSValue(val);
 	if (!str) return fallback;
 
-	return HEX_COLOR.test(str) || FUNC_COLOR.test(str) || VAR_VALUE.test(str) || COLOR_KEYWORDS.test(str) ? str : fallback;
+	return HEX_COLOR.test(str) || FUNC_COLOR.test(str) || VAR_VALUE.test(str) || COLOR_KEYWORDS.test(str) || THEME_COLOR.test(str) ? str : fallback;
 };
 
 export const sanitizeGradient = (val, fallback = '') => {

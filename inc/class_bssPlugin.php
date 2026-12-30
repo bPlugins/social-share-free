@@ -47,7 +47,6 @@ if (!class_exists('BSSB_Plugin')) {
                 'rest_controller_class' => 'BSSB_REST_Layouts_Controller',
                 'menu_icon' => 'dashicons-share',
                 'template' => [['bssb/social-share']],
-                'template_lock' => 'all',
                 'hierarchical' => false,
                 'has_archive' => false,
                 'rewrite' => false,
@@ -105,23 +104,37 @@ if (!class_exists('BSSB_Plugin')) {
             if (!$post || $post->post_type !== 'social_share_cpt' || $post->post_status !== 'publish') {
                 $output = '';
             } else {
-                $blocks = parse_blocks($post->post_content);
-                $found = false;
-                if (!empty($blocks)) {
-                    foreach ($blocks as $block) {
-                        if (isset($block['blockName']) && $block['blockName'] === 'bssb/social-share') {
-                            $output = render_block($block);
-                            $found = true;
-                            break;
-                        }
-                    }
-                }
-                if (!$found) {
+                $output = $this->bssb_render_share_blocks(parse_blocks($post->post_content));
+
+                // Only for people who can fix the layout; visitors see nothing.
+                if ('' === $output && current_user_can('edit_post', $bssb_post_id)) {
                     $output = '<p>' . sprintf(
                         /* translators: %d: Social Share post ID. */
                         esc_html__('Error: Social Share block with ID %d not found.', 'b-social-share'),
                         $bssb_post_id
                     ) . '</p>';
+                }
+            }
+
+            return $output;
+        }
+
+        /**
+         * Renders every Social Share block of a layout, also those inside a group or columns.
+         * Other blocks are for the author only and are not printed.
+         *
+         * @param array $blocks Parsed blocks.
+         * @return string
+         */
+        private function bssb_render_share_blocks($blocks)
+        {
+            $output = '';
+
+            foreach ($blocks as $block) {
+                if ('bssb/social-share' === $block['blockName']) {
+                    $output .= render_block($block);
+                } elseif (!empty($block['innerBlocks'])) {
+                    $output .= $this->bssb_render_share_blocks($block['innerBlocks']);
                 }
             }
 

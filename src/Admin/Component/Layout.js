@@ -4,9 +4,9 @@ import { Outlet, Link, useLocation } from "react-router-dom";
 import Header from "./Header";
 
 // The free plugin has no licence to activate, so there is no Activation tab.
-// Its one block is always on, so there is no Blocks tab either.
 const navigation = [
   { name: __("Welcome", "b-social-share"), href: "/welcome" },
+  { name: __("Blocks", "b-social-share"), href: "/blocks" },
   { name: __("Demos", "b-social-share"), href: "/demos" },
   { name: __("Pricing", "b-social-share"), href: "/pricing" },
   { name: __("Feature Comparison", "b-social-share"), href: "/feature-comparison" },

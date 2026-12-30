@@ -11,16 +11,26 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 }
 
 /*
- * The Pro version keeps its layouts in the same post type. When another copy of the plugin
- * (Pro, whatever its folder is called) is still installed, keep everything: the layouts and
- * their shortcodes belong to that copy now.
+ * The Pro version keeps its layouts in the same post type. While Pro, or another copy of
+ * this plugin, is still installed (active or not), keep everything: the layouts and their
+ * shortcodes belong to that copy now. When in doubt, keep.
  */
 if ( ! function_exists( 'get_plugins' ) ) {
 	require_once ABSPATH . 'wp-admin/includes/plugin.php';
 }
 
 foreach ( get_plugins() as $bssb_plugin_file => $bssb_plugin_data ) {
-	if ( WP_UNINSTALL_PLUGIN !== $bssb_plugin_file && 'b-social-share' === $bssb_plugin_data['TextDomain'] ) {
+	// This copy is known by its own folder: in a bulk delete WP_UNINSTALL_PLUGIN keeps the
+	// first plugin's name. A copy deleted a moment ago can still be in the list.
+	if ( basename( __DIR__ ) === dirname( $bssb_plugin_file ) || ! file_exists( WP_PLUGIN_DIR . '/' . $bssb_plugin_file ) ) {
+		continue;
+	}
+
+	// Pro up to 2.3.0 has the text domain social-share.
+	if (
+		0 === strpos( $bssb_plugin_file, 'b-social-share' )
+		|| in_array( $bssb_plugin_data['TextDomain'] ?? '', array( 'b-social-share', 'b-social-share-pro', 'social-share' ), true )
+	) {
 		return;
 	}
 }

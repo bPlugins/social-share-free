@@ -66,6 +66,19 @@ if ( ! class_exists( 'BSSB_CSS_Sanitizer' ) ) {
 			return (bool) preg_match( '/^var\(--[a-z0-9_-]+\)$/i', $str );
 		}
 
+		/**
+		 * Theme colours: var() with a fallback, light-dark() and color-mix().
+		 * Same rules as THEME_COLOR in src/utils/sanitizeCSS.js.
+		 */
+		private static function is_theme_color( $str ) {
+			$plain = '#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})|(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color)\([a-z0-9\s%.,\/+-]*\)|[a-z]{3,20}';
+			$one   = '(?:var\(\s*--[a-z0-9_-]+\s*(?:,\s*(?:' . $plain . ')\s*)?\)|' . $plain . ')';
+			$part  = $one . '(?:\s+[0-9.]+%)?';
+			$mix   = 'color-mix\(\s*in\s+[a-z0-9-]{3,20}(?:\s+(?:shorter|longer|increasing|decreasing)\s+hue)?\s*,\s*' . $part . '\s*,\s*' . $part . '\s*\)';
+
+			return (bool) preg_match( '/^(?:' . $one . '|light-dark\(\s*' . $one . '\s*,\s*' . $one . '\s*\)|' . $mix . ')$/iD', $str );
+		}
+
 		public static function color( $val, $fallback = '' ) {
 			$str = self::value( $val );
 			if ( '' === $str ) {
@@ -75,7 +88,8 @@ if ( ! class_exists( 'BSSB_CSS_Sanitizer' ) ) {
 			$valid = preg_match( '/^#([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i', $str )
 				|| preg_match( '/^(rgba?|hsla?|hwb|lab|lch|oklab|oklch|color)\([a-z0-9\s%.,\/+-]*\)$/i', $str )
 				|| preg_match( '/^[a-z]{3,20}$/i', $str )
-				|| self::is_var( $str );
+				|| self::is_var( $str )
+				|| self::is_theme_color( $str );
 
 			return $valid ? $str : $fallback;
 		}

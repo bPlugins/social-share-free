@@ -35,12 +35,12 @@ const Edit = props => {
 	</>;
 };
 export default withSelect((select) => {
-	const { getDeviceType, getCurrentPostId, getCurrentPostType } =
-		select("core/editor");
+	// The post editor's store does not exist on the Widgets screen.
+	const editor = select("core/editor");
 
 	return {
-		device: getDeviceType ? getDeviceType()?.toLowerCase() : "desktop",
-		postType: getCurrentPostType(),
-		postId: getCurrentPostId(),
+		device: editor?.getDeviceType?.()?.toLowerCase() ?? "desktop",
+		postType: editor?.getCurrentPostType?.() ?? null,
+		postId: editor?.getCurrentPostId?.() ?? null,
 	};
 })(Edit); 

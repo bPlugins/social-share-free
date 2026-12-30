@@ -49,6 +49,57 @@ The free plugin includes customizable social share buttons, ready-made themes, r
 - **Automation:** Share Display places buttons on posts, pages and WooCommerce products. Auto Post publishes new posts to your social accounts.
 - **Share Templates and Share Analytics:** share text for each network, and reports in your dashboard.
 
+== Social Media Auto Post (Pro) ==
+
+Automatically publish new WordPress posts to connected social media accounts.
+
+https://www.youtube.com/watch?v=idp110USRwU&list=PLGktM-PynfZo&index=2
+
+Supported platforms include:
+
+ - Facebook
+ - LinkedIn
+ - X
+ - Threads
+ - Pinterest
+ - Telegram
+ - Discord
+ - Bluesky
+ - Mastodon
+
+Configure posting rules, schedules, and custom messages to manage how new content is distributed.
+
+## Manage Social Share Display Across Your Website (Pro)
+
+Control where and how social sharing buttons appear without manually editing every page. The Pro Share Display dashboard lets you manage sharing displays from one place.
+
+Display options include:
+
+ - Inline social share buttons.
+ - Automatic share button insertion on posts and pages.
+ - Social share popups.
+ - Time-delay popup triggers.
+ - Scroll-based popup triggers.
+ - Exit-intent popup triggers.
+ - Animated social sharing fly-ins.
+
+Configure your social sharing display settings from a centralized dashboard.
+
+## Track Social Sharing Performance With Analytics (Pro)
+
+Understand how visitors interact with your social sharing buttons. The Pro Share Analytics dashboard helps you monitor social sharing activity and discover which networks and content receive the most engagement.
+
+Analytics features include:
+
+ - Track social share activity over time.
+ - View sharing trends.
+ - Identify top-performing social networks.
+ - Discover your most-shared content.
+ - Compare analytics for today, 7 days, 15 days, and 30 days.
+ - Monitor sharing performance from your WordPress dashboard.
+
+Analytics are cookie-free and do not require collecting personal visitor data.
+
 ### How to Customize Social Share Buttons
 
  - Open the post or page containing the Social Share block.
@@ -137,50 +188,95 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 1. (Pro) All sharing blocks of the Pro version. The free plugin has the Social Share block.
 2. Social Share block: add share buttons to any post or page, with ready-made themes and sizes.
 3. Block editor: choose networks, theme, layout, colors and spacing in the sidebar, with a live preview.
-4. (Pro) Share Count Total: a counter of how many times your page has been shared.
-5. (Pro) Share Modal: one button opens a popup with every network and a copy-link option.
-6. (Pro) Floating Share Bar: a sticky bar that follows readers as they scroll.
-7. (Pro) Click to Share: quotes that readers can share in one click.
-8. (Pro) Follow Buttons: branded follow buttons with counts.
-9. (Pro) Share Card: a call-to-action card that invites readers to share.
-10. (Pro) QR Code Share: visitors scan a code to open the page on their phone.
-11. (Pro) Highlight to Share: readers select text and share it.
-12. (Pro) Click to Chat: a floating button for WhatsApp, Messenger, Telegram and more.
-13. (Pro) Share Locker: unlock content with a share.
-14. (Pro) AI Social Sharing: readers summarize your article with an AI assistant.
-15. (Pro) Auto Post: connect your social accounts.
-16. (Pro) Accounts: every connected account and its status.
-17. (Pro) Rules: decide which posts go where.
-18. (Pro) Schedule: share older posts again.
+4. (Pro) Share Modal: one button opens a popup with every network and a copy-link option.
+5. (Pro) Floating Share Bar: a sticky bar that follows readers as they scroll.
+6. (Pro) QR Code Share: visitors scan a code to open the page on their phone.
+7. (Pro) Click to Chat: a floating button for WhatsApp, Messenger, Telegram and more.
+8. (Pro) Share Locker: unlock content with a share.
+9. (Pro) AI Social Sharing: readers summarize your article with an AI assistant.
+10. (Pro) Accounts: every connected account and its status.
+11. (Pro) Rules: decide which posts go where.
+12. (Pro) Schedule: share older posts again.
+13. (Pro) Logs: see every share and retry the ones that failed.
+14. (Pro) Share Templates: write the message once for each network.
+15. (Pro) Editor panel: share or auto-post from the post editor.
+16. (Pro) Share Analytics: share trends and top networks.
+17. (Pro) Share Display: add buttons across the site, in a popup or in a fly-in.
+18. (Pro) Dashboard: quick start, demos and support links.
 
 == Changelog ==
 
-= 2.5.2 - 2026-12-23 =
-* Update: The dashboard makes no requests to the bPlugins or WordPress.org servers. Plan data and the plugin icon are bundled.
-* Update: Removed the Black Friday page and banner, and the Share Analytics, Auto Post and Share Display preview menus.
-* Update: Fewer promotions in the block sidebar.
-* Update: Removed the Freemius Lite SDK with its opt-in screen and usage tracking.
-* Update: Immer 11.2.26 and React Router 7.18.8.
+= 2.5.2 - 2026-12-30 =
+* New: [bssb-social-share] shortcode. [social-share] still works.
+* Update: Removed the Freemius SDK, usage tracking, the Black Friday page and the Pro preview menus.
+* Update: The dashboard makes no requests to outside servers.
+* Update: Digg, Pocket, Baidu, RenRen, Skype and Surfingbird are no longer offered, because their share pages have closed. Saved buttons copy the link.
+* Fix: The block no longer crashes on the Appearance > Widgets screen.
+* Fix: No fatal error when the free and Pro versions are active together, and deleting the free version keeps your layouts.
 * Fix: Two shortcodes on one page no longer take each other's style.
 * Fix: The WeChat button copies the page link instead of opening an error page.
-* Fix: Digg, Pocket, Baidu, RenRen, Skype and Surfingbird are no longer offered, because their share pages have closed. Saved buttons copy the link.
-* Fix: Deleting the free plugin keeps your layouts when the Pro version is installed, and leaves the data of other bPlugins plugins alone.
-* Fix: No fatal error when the free and Pro versions are active together.
-* Fix: The dashboard banner and the readme no longer mix up free and Pro features.
-* Fix: Removed the dashboard's Blocks page. The plugin has one block, which is always on, and its buttons saved nothing.
-* Fix: The share buttons work with the keyboard, and screen readers announce their names.
-* Fix: The copy button shows 'Copy link' on hover instead of an empty black mark.
-* Fix: The plugin's CSS classes and animations have their own prefix, so they do not mix with a theme or another plugin. The old icon classes stay for custom CSS.
-* Fix: Visitor messages and dashboard texts can be translated.
-* Security: Fixed a CSS injection issue (Contributor+) where the ID of a copied block element was written into the front-end stylesheet without escaping.
-* Security: A saved block value can no longer add its own style settings on the front end (Contributor+).
-* Security: A block saved with an invalid icon value no longer stops the page with an error, and an icon keeps only Font Awesome classes (Contributor+).
+* Fix: Better keyboard, screen reader and translation support.
+* Security: Fixed a CSS injection issue (Contributor+), and added stricter checks on saved block values.
 * Security: Saved layouts are readable through the REST API only for users who can edit posts.
-* Update: The block's editor styles stay inside its own settings panels, and unused styles and icons are removed.
-* Update: LICENSE.txt has the full licence text and the notices of the bundled libraries.
-* New: [bssb-social-share] works the same as [social-share], which stays.
 
-Older releases are in [changelog.txt on GitHub](https://github.com/bPlugins/social-share-free/blob/main/changelog.txt).
+= 2.5.1 - 2026-12-02 =
+* New: Black Friday deal page under the Social Share menu (free version only, hidden automatically after the sale ends).
+* Update: Black Friday sale extended to December 7, 2026 for the admin banner and the plugins-list link.
+* Update: The sale banner and plugins-list link now open the in-dashboard deal page.
+* Fix: Safer admin dashboard data loading, so empty or invalid data no longer breaks the dashboard.
+* Security: Fixed a CSS injection issue (Author+) where the block's style values (icon colour and gradient, background, border and shadow) were written into the front-end stylesheet without validation. Each value is now validated as a value of its CSS property in both the editor and the front end. Existing blocks keep their styles. Thanks to Yousef Shanableh for responsibly reporting this through WPScan.
+
+= 2.5.0 - 2026-11-18 =
+* New: Share Analytics, Auto Post and Share Display menus with a preview of each Pro screen.
+* New: AI Social Sharing block added to the dashboard Blocks list (Pro).
+* New: Pro features panel in the Social Share block settings sidebar.
+* Update SDK and Add Discount Banner.
+* Pro: Share Display — auto-insert share buttons, share popup and animated fly-ins from one screen.
+* Pro: Auto Post — publish new posts to Facebook, LinkedIn, X, Threads, Pinterest, Telegram, Discord, Bluesky and Mastodon.
+* Pro: Share Analytics — share trends, top networks and top shared content.
+* Pro: AI Social Sharing block — ChatGPT, Claude, Perplexity, Google AI, Grok and Mistral.
+
+= 2.4.0 - 2026-07-22 =
+* New: Added 10 brand-new Gutenberg blocks to expand social sharing options:
+    * Share Locker: Lock content until the visitor shares to a specified number of networks.
+    * Floating Share Bar: Display sharing buttons with site-wide, home page only, or page-specific visibility controls.
+    * Click to Chat: Direct chat links (WhatsApp, Telegram, Viber, Skype, etc.) with site-wide or page-specific visibility rules.
+    * QR Code Share: Responsive shareable QR codes with device-specific width/height (Desktop, Tablet, Mobile).
+    * Highlight to Share: Redesigned network manager with custom per-network values (Twitter/X handle, email, WhatsApp, subreddit).
+    * Follow Buttons: Social media profile follow buttons with in-editor management (add, edit, duplicate, reorder).
+    * Click to Share: Custom call-to-action boxes to easily share snippet texts.
+    * Share Card: Premium templates and cards to showcase sharing buttons beautifully.
+    * Share Count Total: Aggregate social share counter to display social proof.
+    * Share Modal Trigger: Pop-up modal containing sharing buttons triggered by user click.
+* Fix: Synchronized plugin version metadata across the main plugin header, block metadata, and readme.
+* Tweak: Improved UI styling, security escaping, and overall code quality across all blocks.
+
+* New: Highlight to Share — redesigned network manager (add, remove, reorder, change networks) plus an optional per-network share value (Twitter/X handle, recipient email, WhatsApp number, subreddit).
+* Tweak: Minor UI, escaping, and code-quality improvements across blocks.
+
+= 2.2.3 - 2026-07-14 =
+* Update: Improved Admin Dashboard.
+* Fixed: style and assets loading performance issue.
+
+= 2.2.2 - 2026-05-20 =
+* Fix: Removed all premium/trialware feature gating
+* Fix: Added source code repository link in readme
+* Fix: Corrected "Requires at least" version formatting to use major version numbers
+* Fix: Removed disallowed remote external script dependencies and loaded them locally
+* Fix: Added proper output escaping to shortcode callback return values for better security
+* Fix: Added `ABSPATH` checks to prevent direct file access in executable PHP files
+
+= 2.2.0 - 2026-03-29 =
+* **Update:** Improved block sidebar user interface for better usability
+* **Update:** Added new style customization options
+* **Update:** Minor UI improvements and code optimization
+
+= 2.0.1 =
+* Add New Dashboard
+
+= 2.0.0 - 2026-02-05 =
+* Updated with new a lot features and major updates of the plugin
+
 
 
 == Source Code ==
@@ -237,7 +333,7 @@ The buttons link to the services below. Nothing is sent when a page loads. When 
 * VK: [terms](https://vk.com/terms), [privacy](https://vk.com/privacy)
 * Odnoklassniki: [terms](https://ok.ru/regulations), [privacy](https://ok.ru/privacy)
 * My World@Mail.Ru: [terms](https://help.mail.ru/legal/terms/common/ua/), [privacy](https://help.mail.ru/legal/terms/common/privacy/)
-* LiveInternet: [website](https://www.liveinternet.ru/)
+* LiveInternet: [terms](https://wiki.liveinternet.ru/ServisDnevnikovLiveInternet/Pravila), [privacy](https://wiki.liveinternet.ru/ServisDnevnikovLiveInternet/PrivacyPolicy)
 * Telegram: [terms](https://telegram.org/tos), [privacy](https://telegram.org/privacy)
 * Viber: [terms](https://www.viber.com/en/terms/viber-terms-use/), [privacy](https://www.viber.com/en/terms/viber-privacy-policy/)
 * WhatsApp: [terms](https://www.whatsapp.com/legal/terms-of-service), [privacy](https://www.whatsapp.com/legal/privacy-policy)
@@ -262,7 +358,19 @@ The buttons link to the services below. Nothing is sent when a page loads. When 
 * **Source:** https://fontawesome.com/
 * **Version:** 7.1.0 (Font Awesome Free)
 * **License:** Fonts SIL OFL 1.1, code MIT, icons CC BY 4.0. Font Awesome Free is GPL friendly: https://fontawesome.com/license/free
-* **Purpose:** Used for social icons.
+* **Purpose:** Used for social icons, and for some icons in the block settings and the admin dashboard.
+
+= Feather Icons =
+* **Source:** https://feathericons.com/
+* **GitHub:** https://github.com/feathericons/feather
+* **License:** MIT
+* **Purpose:** Used for some icons in the block settings and the admin dashboard.
+
+= Google Material Icons and Material Symbols =
+* **Source:** https://fonts.google.com/icons
+* **GitHub:** https://github.com/google/material-design-icons
+* **License:** Apache License 2.0
+* **Purpose:** Used for some icons in the block settings and the admin dashboard.
 
 = react-router-dom =
 * **Version:** 7.18.8

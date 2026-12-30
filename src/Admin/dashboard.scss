@@ -10,3 +10,162 @@
 }
 
 @import '../../../bpl-tools/Admin/style.scss';
+
+// Blocks page (Component/BlocksPage.js).
+.bssbBlocks {
+	max-width: 1440px;
+	margin: 0 auto 24px !important;
+	background: #fff;
+	border: 1px solid rgba(var(--bpl-dashboard-secondary-color-rgb), 0.2);
+
+	.bssbBlocksHead {
+		padding: 20px 30px;
+		border-bottom: 1px solid rgba(var(--bpl-dashboard-secondary-color-rgb), 0.2);
+
+		h2 {
+			margin: 0;
+			font-size: 20px;
+			font-weight: 600;
+			color: var(--bpl-dashboard-title-color);
+		}
+
+		p {
+			margin: 6px 0 0;
+			font-size: 14px;
+			color: var(--bpl-dashboard-content-color);
+		}
+	}
+
+	.bssbBlocksGrid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+		gap: 24px;
+		padding: 30px;
+	}
+
+	.bssbBlocksFoot {
+		margin: 0;
+		padding: 0 30px 24px;
+		font-size: 14px;
+
+		a {
+			color: var(--bpl-dashboard-primary-color);
+			text-decoration: underline;
+		}
+	}
+}
+
+.bssbBlockCard {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 12px 18px;
+	border: 1px solid rgba(var(--bpl-dashboard-secondary-color-rgb), 0.2);
+
+	.bssbBlockCardIcon {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		flex-shrink: 0;
+		width: 40px;
+		height: 40px;
+		color: var(--bpl-dashboard-primary-color);
+		background: rgba(var(--bpl-dashboard-primary-color-rgb), 0.1);
+
+		svg {
+			width: 20px;
+			height: 20px;
+			fill: currentColor;
+		}
+	}
+
+	.bssbBlockCardTitle {
+		flex-grow: 1;
+		margin: 0;
+		font-size: 16px;
+		font-weight: 500;
+		color: var(--bpl-dashboard-title-color);
+	}
+
+	> a {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 30px;
+		height: 30px;
+
+		svg {
+			width: 16px;
+			height: 16px;
+		}
+	}
+
+	.bssbBlockCardBadge {
+		position: absolute;
+		top: 0;
+		right: 70px;
+		padding: 0 11px;
+		font-size: 12px;
+		font-weight: 500;
+		line-height: 1.6;
+		color: #fff;
+		background: #d32f2f;
+		transform: translateY(-50%);
+	}
+
+	.bssbBlockCardSwitch {
+		position: relative;
+		flex-shrink: 0;
+		width: 34px;
+		height: 20px;
+
+		input {
+			position: absolute;
+			width: 0;
+			height: 0;
+			opacity: 0;
+		}
+
+		span {
+			position: absolute;
+			inset: 0;
+			background: var(--bpl-dashboard-primary-color);
+			opacity: 0.5;
+
+			&::before {
+				content: '';
+				position: absolute;
+				top: 3px;
+				right: 3px;
+				width: 14px;
+				height: 14px;
+				background: #fff;
+			}
+		}
+	}
+}
+
+// The icons in utilsData/blockIcons.js are outlines; the shared styles fill every icon.
+.bPlDashboard svg.bssbLineIcon {
+	fill: none !important;
+}
+
+// Demos page: the heading over the demos of the Pro version.
+.bPlDashboardDemos .bssbDemosPro {
+	margin-top: 40px;
+	padding-top: 28px;
+	border-top: 1px solid #e2e8f0;
+
+	h2 {
+		margin: 0 0 6px;
+		font-size: 20px;
+		color: #0f172a;
+	}
+
+	p {
+		margin: 0 0 20px;
+		font-size: 14px;
+		color: #64748b;
+	}
+}

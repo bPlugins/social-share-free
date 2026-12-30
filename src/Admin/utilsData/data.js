@@ -3,6 +3,12 @@ import { __ } from '@wordpress/i18n';
 import pluginIcon from '../assets/icon-128x128.png';
 import { elementorTabIcon, gutenbergTabIcon, shortcodeTabIcon } from './icon';
 import { dashboardThumbnail } from './thumbnailSvg';
+import { proBlocks } from './blocks';
+import { socialShareIcon } from '../../utils/icons';
+
+// The Welcome page prints the step texts as HTML. This keeps <strong> and <code> without
+// attributes; any other tag in a translation shows as text.
+const simpleHTML = text => text.replace(/<(?!\/?(?:strong|code)>)/gi, '&lt;');
 
 export const dashboardInfo = (info) => {
     // Free build: no plan flag and no licence nonce (the free dashboard has no Activation tab).
@@ -55,12 +61,12 @@ export const welcomeInfo = (adminUrl) => ({
                     {
                         num: 1,
                         title: __('Add the Social Share Block', 'b-social-share'),
-                        body: __('Open the block editor on any page/post. Click <strong>+</strong> or type <strong>/Social Share</strong>.', 'b-social-share'),
+                        body: simpleHTML(__('Open the block editor on any page/post. Click <strong>+</strong> or type <strong>/Social Share</strong>.', 'b-social-share')),
                         link: { url: `${adminUrl}post-new.php`, label: __('Open Editor', 'b-social-share') }
                     },
-                    { num: 2, title: __('Choose networks & theme', 'b-social-share'), body: __('Select social networks, messenger platforms, and choose a theme.', 'b-social-share') },
-                    { num: 3, title: __('Customize style', 'b-social-share'), body: __('Configure alignment, size, gap, margins, borders and shadow.', 'b-social-share') },
-                    { num: 4, title: __('Publish', 'b-social-share'), body: __('Hit Publish / Update to see the live sharing buttons on your site.', 'b-social-share') }
+                    { num: 2, title: __('Choose networks & theme', 'b-social-share'), body: simpleHTML(__('Select social networks, messenger platforms, and choose a theme.', 'b-social-share')) },
+                    { num: 3, title: __('Customize style', 'b-social-share'), body: simpleHTML(__('Configure alignment, size, gap, margins, borders and shadow.', 'b-social-share')) },
+                    { num: 4, title: __('Publish', 'b-social-share'), body: simpleHTML(__('Hit Publish / Update to see the live sharing buttons on your site.', 'b-social-share')) }
                 ]
             },
             {
@@ -71,11 +77,11 @@ export const welcomeInfo = (adminUrl) => ({
                     {
                         num: 1,
                         title: __('Create sharing config', 'b-social-share'),
-                        body: __('Go to B Social Share CPT page and add a new sharing button configuration.', 'b-social-share'),
+                        body: simpleHTML(__('Go to B Social Share CPT page and add a new sharing button configuration.', 'b-social-share')),
                         link: { url: `${adminUrl}post-new.php?post_type=social_share_cpt`, label: __('Create New', 'b-social-share') }
                     },
-                    { num: 2, title: __('Copy shortcode', 'b-social-share'), body: __('Copy the shortcode generated for your layout (e.g., <code>[social-share id="123"]</code>) from the list table.', 'b-social-share'), link: { url: `${adminUrl}edit.php?post_type=social_share_cpt`, label: __('All Layouts', 'b-social-share') } },
-                    { num: 3, title: __('Paste anywhere', 'b-social-share'), body: __('Paste the shortcode into any post, page, widget, or page builder.', 'b-social-share') }
+                    { num: 2, title: __('Copy shortcode', 'b-social-share'), body: simpleHTML(__('Copy the shortcode generated for your layout (e.g., <code>[social-share id="123"]</code>) from the list table.', 'b-social-share')), link: { url: `${adminUrl}edit.php?post_type=social_share_cpt`, label: __('All Layouts', 'b-social-share') } },
+                    { num: 3, title: __('Paste anywhere', 'b-social-share'), body: simpleHTML(__('Paste the shortcode into any post, page, widget, or page builder.', 'b-social-share')) }
                 ]
             },
             {
@@ -86,22 +92,22 @@ export const welcomeInfo = (adminUrl) => ({
                     {
                         num: 1,
                         title: __('Copy Shortcode', 'b-social-share'),
-                        body: __('Create and configure your social share, then copy the shortcode <code>[social-share id=POST_ID]</code> from the list.', 'b-social-share')
+                        body: simpleHTML(__('Create and configure your social share, then copy the shortcode <code>[social-share id=POST_ID]</code> from the list.', 'b-social-share'))
                     },
                     {
                         num: 2,
                         title: __('Open Elementor', 'b-social-share'),
-                        body: __('Open any page or post with the Elementor Editor.', 'b-social-share')
+                        body: simpleHTML(__('Open any page or post with the Elementor Editor.', 'b-social-share'))
                     },
                     {
                         num: 3,
                         title: __('Add Shortcode Widget', 'b-social-share'),
-                        body: __('Search for the <strong>Shortcode</strong> widget in the Elementor panel and drag it to your section.', 'b-social-share')
+                        body: simpleHTML(__('Search for the <strong>Shortcode</strong> widget in the Elementor panel and drag it to your section.', 'b-social-share'))
                     },
                     {
                         num: 4,
                         title: __('Paste and Save', 'b-social-share'),
-                        body: __('Paste your share shortcode into the widget settings and save the page.', 'b-social-share')
+                        body: simpleHTML(__('Paste your share shortcode into the widget settings and save the page.', 'b-social-share'))
                     }
                 ]
             }
@@ -110,27 +116,19 @@ export const welcomeInfo = (adminUrl) => ({
 
     changelogs: [
         {
-            version: "2.5.2 - 23 Dec 26",
+            version: "2.5.2 - 30 Dec 26",
             type: "update",
             list: [
-                "<strong>Update:</strong> Plan data and the plugin icon are bundled, so the dashboard makes no requests to the bPlugins or WordPress.org servers.",
-                "<strong>Update:</strong> The Share Analytics, Auto Post and Share Display preview menus are gone. The Pro features are listed under Feature Comparison.",
-                "<strong>Update:</strong> Fewer promotions in the block sidebar.",
-                "<strong>Update:</strong> Removed the Freemius Lite SDK with its opt-in screen and usage tracking.",
-                "<strong>Update:</strong> Immer 11.2.26 and React Router 7.18.8.",
+                "<strong>New:</strong> [bssb-social-share] shortcode. [social-share] still works.",
+                "<strong>Update:</strong> Removed the Freemius SDK, usage tracking, the Black Friday page and the Pro preview menus.",
+                "<strong>Update:</strong> The dashboard makes no requests to outside servers.",
+                "<strong>Update:</strong> Digg, Pocket, Baidu, RenRen, Skype and Surfingbird are no longer offered, because their share pages have closed. Saved buttons copy the link.",
+                "<strong>Fix:</strong> The block no longer crashes on the Appearance &gt; Widgets screen.",
+                "<strong>Fix:</strong> No fatal error when the free and Pro versions are active together, and deleting the free version keeps your layouts.",
                 "<strong>Fix:</strong> Two shortcodes on one page no longer take each other's style.",
                 "<strong>Fix:</strong> The WeChat button copies the page link instead of opening an error page.",
-                "<strong>Fix:</strong> Digg, Pocket, Baidu, RenRen, Skype and Surfingbird are no longer offered, because their share pages have closed. Saved buttons copy the link.",
-                "<strong>Fix:</strong> Deleting the free plugin keeps your layouts when the Pro version is installed, and leaves the data of other bPlugins plugins alone.",
-                "<strong>Fix:</strong> No fatal error when the free and Pro versions are active together.",
-                "<strong>Fix:</strong> The dashboard banner and the readme no longer mix up free and Pro features.",
-                "<strong>Fix:</strong> Removed the dashboard's Blocks page. The plugin has one block, which is always on, and its buttons saved nothing.",
-                "<strong>Fix:</strong> The share buttons work with the keyboard, and screen readers announce their names.",
-                "<strong>Fix:</strong> The copy button shows 'Copy link' on hover instead of an empty black mark.",
-                "<strong>Fix:</strong> The plugin's CSS classes and animations have their own prefix, so they do not mix with a theme or another plugin. The old icon classes stay for custom CSS.",
-                "<strong>Fix:</strong> Visitor messages and dashboard texts can be translated.",
-                "<strong>Security:</strong> Fixed a CSS injection issue (Contributor+) where the ID of a copied block element was written into the front-end stylesheet without escaping.",
-                "<strong>Security:</strong> A saved block value can no longer add its own style settings, and an invalid icon value no longer stops the page (Contributor+).",
+                "<strong>Fix:</strong> Better keyboard, screen reader and translation support.",
+                "<strong>Security:</strong> Fixed a CSS injection issue (Contributor+), and added stricter checks on saved block values.",
                 "<strong>Security:</strong> Saved layouts are readable through the REST API only for users who can edit posts."
             ]
         },
@@ -265,101 +263,29 @@ export const welcomeInfo = (adminUrl) => ({
     changelogsReadMoreLabel: __('View More Changelogs', 'b-social-share')
 });
 
-// The plugins the Our Plugins page lists. Plugins closed on WordPress.org (Dec 2026: b-slider,
-// advanced-post-block, html5-audio-player, b-blocks) are left out; add them again once they are back.
-export const ourPluginSlugs = ['3d-viewer', 'html5-video-player', 'pdf-poster', 'advance-custom-html', 'document-emberdder', 'b-carousel-block', 'embed-lottie-player'];
-
+// Demos marked `pro` are listed under their own heading; the page adds "(Pro)" to their names.
 export const demoInfo = {
-    allInOneLabel: __('See All Demos', 'b-social-share'),
-    allInOneLink: 'https://bblockswp.com/demo/social-share-all-demo/',
     demos: [
         {
-            icon: '',
-            title: 'Social Share Section',
+            icon: socialShareIcon,
+            title: __('Social Share', 'b-social-share'),
             children: [
-                {
-                    title: "B Social Share - Default",
-                    url: "https://bblockswp.com/demo/social-share-default/",
-                },
-                {
-                    title: "B Social Share - Theme One",
-                    url: "https://bblockswp.com/demo/social-share-theme-one/",
-                },
-                {
-                    title: "B Social Share - Theme Two",
-                    url: "https://bblockswp.com/demo/social-share-theme-two/",
-                },
-                {
-                    title: "B Social Share - Theme Three",
-                    url: "https://bblockswp.com/demo/social-share-theme-three/",
-                },
-                {
-                    title: "B Social Share - Theme Four (Pro)",
-                    url: "https://bblockswp.com/demo/social-share-theme-four/",
-                },
-                {
-                    title: "B Social Share - Theme Five (Pro)",
-                    url: "https://bblockswp.com/demo/social-share-theme-five/",
-                }
+                { title: __('Default', 'b-social-share'), url: 'https://bblockswp.com/demo/social-share-default/' },
+                { title: __('Theme One', 'b-social-share'), url: 'https://bblockswp.com/demo/social-share-theme-one/' },
+                { title: __('Theme Two', 'b-social-share'), url: 'https://bblockswp.com/demo/social-share-theme-two/' },
+                { title: __('Theme Three', 'b-social-share'), url: 'https://bblockswp.com/demo/social-share-theme-three/' },
+                { title: __('Theme Four', 'b-social-share'), url: 'https://bblockswp.com/demo/social-share-theme-four/', pro: true },
+                { title: __('Theme Five', 'b-social-share'), url: 'https://bblockswp.com/demo/social-share-theme-five/', pro: true }
             ]
         },
         {
-            icon: '',
-            title: 'Share Count Total (Pro)',
-            url: 'https://bblockswp.com/demo/social-share-share-count-total/'
-        },
-        {
-            icon: '',
-            title: 'Floating Share Bar (Pro)',
-            url: 'https://bblockswp.com/demo/social-share-floating-share-bar/'
-        },
-        {
-            icon: '',
-            title: 'Click to Share (Pro)',
-            url: 'https://bblockswp.com/demo/social-share-click-to-share/'
-        },
-        {
-            icon: '',
-            title: 'Share Modal Trigger (Pro)',
-            url: 'https://bblockswp.com/demo/social-share-share-modal-trigger/'
-        },
-        {
-            icon: '',
-            title: 'Highlight to Share (Pro)',
-            url: 'https://bblockswp.com/demo/social-share-highlight-to-share/'
-        },
-        {
-            icon: '',
-            title: 'Follow Buttons (Pro)',
-            url: 'https://bblockswp.com/demo/social-share-follow-buttons/'
-        },
-        {
-            icon: '',
-            title: 'Share Card (Pro)',
-            url: 'https://bblockswp.com/demo/social-share-share-card/'
-        },
-        {
-            icon: '',
-            title: 'Share Locker (Pro)',
-            url: 'https://bblockswp.com/demo/social-share-share-locker/'
-        },
-        {
-            icon: '',
-            title: 'Click to Chat (Pro)',
-            url: 'https://bblockswp.com/demo/social-share-click-to-chat/'
-        },
-        {
-            icon: '',
-            title: 'QR Code Share (Pro)',
-            url: 'https://bblockswp.com/demo/social-share-qr-code-share/'
-        },
-        {
-            icon: '',
-            title: 'All Social Share',
+            icon: socialShareIcon,
+            title: __('All Social Share', 'b-social-share'),
             url: 'https://bblockswp.com/demo/social-share-all-demo/'
-        }
+        },
+        ...proBlocks.filter(({ demo }) => demo).map(({ title, icon, demo }) => ({ title, icon, url: demo, pro: true }))
     ]
-}
+};
 
 export const pricingInfo = {
     pluginId: 20173,
